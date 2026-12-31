@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morning Digest Preview</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    h1 { font-size: 1.5rem; }
+    .briefing { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px; margin-bottom: 24px; }
+    h2 { margin-top: 28px; font-size: 1.15rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin: 10px 0; }
+    .card a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+    .meta { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+    .summary { font-size: 0.92rem; line-height: 1.55; margin-top: 8px; color: #334155; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Morning Digest</h1>
+  <div id="briefing" class="briefing">読み込み中...</div>
+  <div id="content"></div>
+  <script>
+    fetch('./daily_digest.json')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('title').textContent = `Morning Digest (${data.date})`;
+        document.getElementById('briefing').textContent = data.briefing;
+        const root = document.getElementById('content');
+        let html = '<h2>Google トレンド</h2>';
+        (data.google_trends || []).forEach(t => {
+          html += `<div class="card"><a href="${t.url}" target="_blank">#${t.rank} ${t.keyword}</a> <span class="meta">(${t.traffic})</span><div class="summary">${t.description}</div></div>`;
+        });
+        html += '<h2>note ピックアップ</h2>';
+        (data.note_picks || []).forEach(n => {
+          html += `<div class="card"><div class="meta">${n.category_label} / ${n.author}</div><a href="${n.url}" target="_blank">${n.title}</a><div class="summary">${n.summary}</div></div>`;
+        });
+        (data.news_categories || []).forEach(cat => {
+          html += `<h2>ニュース：${cat.label}</h2>`;
+          (cat.items || []).forEach(item => {
+            html += `<div class="card"><div class="meta">${item.source}</div><a href="${item.url}" target="_blank">${item.title}</a><div class="summary">${item.summary}</div></div>`;
+          });
+        });
+        root.innerHTML = html;
+      })
+      .catch(err => {
+        document.getElementById('briefing').textContent = '読み込みに失敗しました: ' + err;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+#!/usr/bin/env python3
+"""
+Morning Digest Collector
+毎日朝6時に配信するニュース（5ジャンル各3〜5件）、note（3カテゴリ各1件）、
+Googleトレンド（日本）を収集し、Gemini API で厳選・要約して JSON に書き出します。
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+try:
+    import feedparser  # type: ignore
+except ImportError:
+    feedparser = None
+
+JST = dt.timezone(dt.timedelta(hours=9))
+
+NEWS_FEEDS: Dict[str, Dict[str, Any]] = {
+    "domestic": {
+        "label": "国内",
+        "urls": [
+            "https://news.google.com/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP:ja",
+            "https://www3.nhk.or.jp/rss/news/cat0.xml",
+        ],
+    },
+    "international": {
+        "label": "国際",
+        "urls": [
+            "https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja",
+            "https://www3.nhk.or.jp/rss/news/cat6.xml",
+        ],
+    },
+    "sports": {
+        "label": "スポーツ",
+        "urls": [
+            "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ja&gl=JP&ceid=JP:ja",
+            "https://www3.nhk.or.jp/rss/news/cat7.xml",
+        ],
+    },
+    "economy": {
+        "label": "経済",
+        "urls": [
+            "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja",
+            "https://www3.nhk.or.jp/rss/news/cat5.xml",
+        ],
+    },
+    "ai": {
+        "label": "AI",
+        "urls": [
+            "https://news.google.com/rss/search?q=%E7%94%9F%E6%88%90AI+OR+AI+OR+%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD&hl=ja&gl=JP&ceid=JP:ja",
+            "https://news.google.com/rss/search?q=OpenAI+OR+Gemini+OR+Claude+OR+LLM&hl=ja&gl=JP&ceid=JP:ja",
+        ],
+    },
+}
+
+NOTE_FEEDS: Dict[str, Dict[str, Any]] = {
+    "learning": {
+        "label": "学び",
+        "urls": [
+            "https://note.com/hashtag/%E5%AD%A6%E3%81%B3/rss",
+            "https://note.com/hashtag/%E5%8B%89%E5%BC%B7/rss",
+        ],
+    },
+    "ai_usage": {
+        "label": "AI活用",
+        "urls": [
+            "https://note.com/hashtag/AI%E6%B4%BB%E7%94%A8/rss",
+            "https://note.com/hashtag/%E7%94%9F%E6%88%90AI/rss",
+            "https://note.com/hashtag/AI/rss",
+        ],
+    },
+    "popular": {
+        "label": "今人気のある記事",
+        "urls": [
+            "https://note.com/recommend/rss",
+            "https://note.com/hashtag/%E4%BB%8A%E6%97%A5%E3%81%AE%E6%B3%A8%E7%9B%AE%E8%A8%98%E4%BA%8B/rss",
+        ],
+    },
+}
+
+GOOGLE_TRENDS_RSS = "https://trends.google.co.jp/trending/rss?geo=JP"
+
+
+def strip_html(text: str) -> str:
+    if not text:
+        return ""
+    cleaned = re.sub(r"<[^>]+>", " ", text)
+    cleaned = html.unescape(cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned
+
+
+def fetch_url(url: str, timeout: int = 15) -> bytes:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "MorningDigestBot/1.0 (+https://github.com/)",
+            "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read()
+
+
+def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
+    """RSS/Atom フィードを取得してエントリー一覧を返します。"""
+    try:
+        raw = fetch_url(url)
+    except Exception as exc:
+        print(f"[WARN] Failed to fetch {url}: {exc}", file=sys.stderr)
+        return []
+
+    if feedparser is not None:
+        parsed = feedparser.parse(raw)
+        entries: List[Dict[str, str]] = []
+        for entry in parsed.entries[:max_items]:
+            title = strip_html(getattr(entry, "title", ""))
+            link = getattr(entry, "link", "")
+            summary = strip_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
+            published = getattr(entry, "published", "") or getattr(entry, "updated", "")
+            source = ""
+            if hasattr(entry, "source") and isinstance(entry.source, dict):
+                source = entry.source.get("title", "")
+            if not source and " - " in title:
+                parts = title.rsplit(" - ", 1)
+                if len(parts) == 2 and len(parts[1]) <= 30:
+                    title, source = parts[0].strip(), parts[1].strip()
+            author = getattr(entry, "author", "")
+            traffic = getattr(entry, "ht_approx_traffic", "")
+            if title and link:
+                entries.append(
+                    {
+                        "title": title,
+                        "url": link,
+                        "summary": summary[:300],
+                        "published": published,
+                        "source": source or author,
+                        "traffic": traffic,
+                    }
+                )
+        return entries
+
+    # 標準ライブラリによるフォールバックパーサー
+    entries = []
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as exc:
+        print(f"[WARN] XML parse error for {url}: {exc}", file=sys.stderr)
+        return []
+
+    ns = {"ht": "https://trends.google.com/trending/rss"}
+    items = root.findall(".//item")
+    for item in items[:max_items]:
+        title = strip_html(item.findtext("title") or "")
+        link = (item.findtext("link") or "").strip()
+        desc = strip_html(item.findtext("description") or "")
+        pub_date = (item.findtext("pubDate") or "").strip()
+        source_el = item.find("source")
+        source = strip_html(source_el.text) if source_el is not None and source_el.text else ""
+        if " - " in title:
+            parts = title.rsplit(" - ", 1)
+            if len(parts) == 2 and len(parts[1]) <= 30:
+                title = parts[0].strip()
+                if not source:
+                    source = parts[1].strip()
+        traffic_el = item.find("ht:approx_traffic", ns)
+        traffic = (traffic_el.text or "").strip() if traffic_el is not None else ""
+        if title and link:
+            entries.append(
+                {
+                    "title": title,
+                    "url": link,
+                    "summary": desc[:300],
+                    "published": pub_date,
+                    "source": source,
+                    "traffic": traffic,
+                }
+            )
+    return entries
+
+
+def collect_raw_data() -> Dict[str, Any]:
+    news_raw: Dict[str, List[Dict[str, str]]] = {}
+    for key, cfg in NEWS_FEEDS.items():
+        collected: List[Dict[str, str]] = []
+        seen_titles = set()
+        for url in cfg["urls"]:
+            for item in parse_rss_entries(url, max_items=10):
+                norm = item["title"].lower()
+                if norm not in seen_titles:
+                    seen_titles.add(norm)
+                    collected.append(item)
+            if len(collected) >= 12:
+                break
+        news_raw[key] = collected[:12]
+
+    notes_raw: Dict[str, List[Dict[str, str]]] = {}
+    for key, cfg in NOTE_FEEDS.items():
+        collected = []
+        for url in cfg["urls"]:
+            collected = parse_rss_entries(url, max_items=8)
+            if collected:
+                break
+        notes_raw[key] = collected[:8]
+
+    trends_raw = parse_rss_entries(GOOGLE_TRENDS_RSS, max_items=10)
+    return {
+        "news": news_raw,
+        "notes": notes_raw,
+        "trends": trends_raw,
+    }
+
+
+def build_fallback_digest(raw: Dict[str, Any], now_jst: dt.datetime) -> Dict[str, Any]:
+    """GEMINI_API_KEY が未設定、または API エラー時のフォールバック生成"""
+    news_sections = []
+    for key, cfg in NEWS_FEEDS.items():
+        items = []
+        for entry in raw["news"].get(key, [])[:4]:
+            summary = entry["summary"] or f"{entry['title']}に関する最新ニュースです。"
+            items.append(
+                {
+                    "title": entry["title"],
+                    "source": entry["source"] or "ニュース",
+                    "summary": summary[:140],
+                    "url": entry["url"],
+                    "published_at": entry["published"],
+                }
+            )
+        news_sections.append(
+            {
+                "id": key,
+                "label": cfg["label"],
+                "items": items,
+            }
+        )
+
+    note_picks = []
+    for key, cfg in NOTE_FEEDS.items():
+        entries = raw["notes"].get(key, [])
+        if entries:
+            top = entries[0]
+            note_picks.append(
+                {
+                    "category_id": key,
+                    "category_label": cfg["label"],
+                    "title": top["title"],
+                    "author": top["source"] or "noteクリエイター",
+                    "summary": (top["summary"] or f"note「{cfg['label']}」カテゴリの注目記事です。")[:140],
+                    "url": top["url"],
+                }
+            )
+
+    trends = []
+    for idx, entry in enumerate(raw["trends"][:8], start=1):
+        trends.append(
+            {
+                "rank": idx,
+                "keyword": entry["title"],
+                "traffic": entry["traffic"] or "急上昇",
+                "description": (entry["summary"] or f"日本で注目されているトレンドワード「{entry['title']}」")[:100],
+                "url": entry["url"] or f"https://trends.google.co.jp/trending?geo=JP",
+            }
+        )
+
+    return {
+        "date": now_jst.strftime("%Y-%m-%d"),
+        "generated_at": now_jst.isoformat(),
+        "briefing": f"{now_jst.strftime('%m月%d日')}の朝刊ダイジェストをお届けします。主要ニュース5ジャンル、noteおすすめ3記事、Googleトレンドをチェックしましょう。",
+        "news_categories": news_sections,
+        "note_picks": note_picks,
+        "google_trends": trends,
+    }
+
+
+def curate_with_gemini(raw: Dict[str, Any], now_jst: dt.datetime) -> Optional[Dict[str, Any]]:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print("[INFO] GEMINI_API_KEY is not set. Using RSS fallback.", file=sys.stderr)
+        return None
+
+    try:
+        from google import genai
+        from pydantic import BaseModel, Field
+    except ImportError as exc:
+        print(f"[WARN] google-genai or pydantic not installed: {exc}", file=sys.stderr)
+        return None
+
+    class NewsItem(BaseModel):
+        title: str = Field(description="記事の簡潔でわかりやすい日本語タイトル")
+        source: str = Field(description="配信元メディア名")
+        summary: str = Field(description="2〜3行（80〜120文字程度）の日本語要約")
+        url: str = Field(description="元記事のURL（入力データのURLをそのまま使用）")
+        published_at: str = Field(default="", description="公開日時")
+
+    class NewsCategory(BaseModel):
+        id: str = Field(description="domestic, international, sports, economy, ai のいずれか")
+        label: str = Field(description="国内, 国際, スポーツ, 経済, AI のいずれか")
+        items: List[NewsItem] = Field(description="3〜5件の厳選された主要ニュース")
+
+    class NotePick(BaseModel):
+        category_id: str = Field(description="learning, ai_usage, popular のいずれか")
+        category_label: str = Field(description="学び, AI活用, 今人気のある記事 のいずれか")
+        title: str = Field(description="note記事のタイトル")
+        author: str = Field(description="著者名（不明なら 'noteクリエイター'）")
+        summary: str = Field(description="おすすめ理由を含む80〜120文字程度の日本語要約")
+        url: str = Field(description="元記事のURL（入力データのURLをそのまま使用）")
+
+    class TrendItem(BaseModel):
+        rank: int = Field(description="1からの順位")
+        keyword: str = Field(description="トレンドキーワード")
+        traffic: str = Field(description="検索ボリューム（例: 5万+、不明なら '急上昇'）")
+        description: str = Field(description="なぜ話題になっているかの簡潔な一言解説（50文字以内）")
+        url: str = Field(description="関連リンクURL")
+
+    class DailyDigest(BaseModel):
+        briefing: str = Field(description="今朝の全体ハイライトを2文以内でまとめた挨拶コメント")
+        news_categories: List[NewsCategory] = Field(
+            description="domestic(国内), international(国際), sports(スポーツ), economy(経済), ai(AI) の順で全5カテゴリ"
+        )
+        note_picks: List[NotePick] = Field(
+            description="learning(学び), ai_usage(AI活用), popular(今人気のある記事) の順で各1件ずつ計3件"
+        )
+        google_trends: List[TrendItem] = Field(description="Googleトレンドの上位5〜8件")
+
+    prompt = f"""あなたは毎朝6時に配信するパーソナルニュースアプリの優秀な編集長です。
+以下の収集データ（本日 {now_jst.strftime('%Y年%m月%d日')}）から、読者にとって価値の高い情報を厳選し、わかりやすい日本語で要約してください。
+
+## 厳守ルール
+1. **URLは必ず入力データに含まれるものを一字一句変えずにそのまま使うこと（捏造禁止）**。
+2. ニュースは以下の5ジャンルすべてを含め、各ジャンル **3〜5件** 厳選すること:
+   - `domestic`（国内）
+   - `international`（国際）
+   - `sports`（スポーツ）
+   - `economy`（経済）
+   - `ai`（AI）
+3. note は以下の3カテゴリから **各1件ずつ（計3件）** ピックアップすること:
+   - `learning`（学び）
+   - `ai_usage`（AI活用）
+   - `popular`（今人気のある記事）
+4. Googleトレンドは上位5〜8件を、忙しい朝でもすぐ理解できる一言解説つきでまとめること。
+5. 入力が空のカテゴリがある場合は、空リストで返してよい（架空の記事を作らないこと）。
+
+## 収集データ (JSON)
+{json.dumps(raw, ensure_ascii=False)}
+"""
+
+    try:
+        client = genai.Client(api_key=api_key)
+        interaction = client.interactions.create(
+            model="gemini-helium",
+            input=prompt,
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": DailyDigest.model_json_schema(),
+            },
+        )
+        parsed = DailyDigest.model_validate_json(interaction.output_text)
+        result = parsed.model_dump()
+        return {
+            "date": now_jst.strftime("%Y-%m-%d"),
+            "generated_at": now_jst.isoformat(),
+            **result,
+        }
+    except Exception as exc:
+        print(f"[WARN] Gemini curation failed, falling back to RSS: {exc}", file=sys.stderr)
+        return None
+
+
+def main() -> int:
+    now_jst = dt.datetime.now(JST)
+    repo_root = Path(__file__).resolve().parent.parent
+    out_path = Path(os.environ.get("OUTPUT_PATH", repo_root / "docs" / "daily_digest.json"))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    print(f"[INFO] Collecting feeds at {now_jst.isoformat()}...")
+    raw = collect_raw_data()
+
+    digest = curate_with_gemini(raw, now_jst)
+    if digest is None:
+        digest = build_fallback_digest(raw, now_jst)
+
+    out_path.write_text(json.dumps(digest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[INFO] Wrote digest to {out_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
