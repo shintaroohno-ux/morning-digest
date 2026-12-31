@@ -20,7 +20,7 @@ android {
         buildConfigField(
             "String",
             "DEFAULT_DIGEST_URL",
-            "\"\""
+            "\"https://shintaroohno-ux.github.io/morning-digest/daily_digest.json\""
         )
     }
 
