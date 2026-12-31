@@ -83,6 +83,16 @@ object CategoryPalette {
             } else {
                 CategoryColorStyle(Color(0xFF7B1FA2), Color(0xFFF3E5F5), Color(0xFF4A148C)) // AI：紫
             }
+            "consulting" -> if (darkTheme) {
+                CategoryColorStyle(Color(0xFF60A5FA), Color(0xFF1E3A5F), Color(0xFFDBEAFE))
+            } else {
+                CategoryColorStyle(Color(0xFF0369A1), Color(0xFFE0F2FE), Color(0xFF0C4A6E)) // コンサル業界：ロイヤルシアン
+            }
+            "gadget" -> if (darkTheme) {
+                CategoryColorStyle(Color(0xFFF472B6), Color(0xFF6D1742), Color(0xFFFCE7F3))
+            } else {
+                CategoryColorStyle(Color(0xFFDB2777), Color(0xFFFCE7F3), Color(0xFF9D174D)) // ガジェット：マゼンタピンク
+            }
             else -> if (darkTheme) {
                 CategoryColorStyle(Color(0xFF38BDF8), Color(0xFF0C4A6E), Color(0xFFE0F2FE))
             } else {

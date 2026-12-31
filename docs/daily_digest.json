@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T15:35:03.182317+09:00",
-  "briefing": "12月31日の朝刊ダイジェストをお届けします。主要ニュース5ジャンル、noteおすすめ3記事、Googleトレンドをチェックしましょう。",
+  "generated_at": "2026-12-31T17:35:00.173429+09:00",
+  "briefing": "12月31日の朝刊ダイジェストをお届けします。主要ニュース7ジャンル、noteおすすめ4記事、Googleトレンドをチェックしましょう。",
   "news_categories": [
     {
       "id": "domestic",
@@ -13,23 +13,15 @@
           "summary": "元日～大雪予想 予定変更も検討をに関する最新ニュースです。",
           "url": "https://news.yahoo.co.jp/pickup/6608298?source=rss",
           "published_at": "Thu, 31 Dec 2026 05:45:33 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/fac273f270f690512aa5e1b998cbb292d11234e58832caca9be21d42db64c538.jpg"
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/11028321e5b099569d630880e79f3e258e518931bf795939fe92c13605d82607.jpg"
         },
         {
-          "title": "初日の出は見られる? 元日の天気",
+          "title": "元日は全国的に大荒れ 移動時注意",
           "source": "ニュース",
-          "summary": "初日の出は見られる? 元日の天気に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608273?source=rss",
-          "published_at": "Thu, 31 Dec 2026 01:43:09 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/0af5f18a2b95d39d0cfbb53c47f9d0dbcfe0f040c6effb9dd8938f0827574500.jpg"
-        },
-        {
-          "title": "浸水想定区域図に誤り 読売調査",
-          "source": "ニュース",
-          "summary": "浸水想定区域図に誤り 読売調査に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608265?source=rss",
-          "published_at": "Thu, 31 Dec 2026 00:41:04 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/17603f57501a3bde5c9cd556dcac5251ab99ba2bedc0a01c15a46c65fa89110c.jpg"
+          "summary": "元日は全国的に大荒れ 移動時注意に関する最新ニュースです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608318?source=rss",
+          "published_at": "Thu, 31 Dec 2026 08:33:35 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/93b3af51185de376c302b4ef547a776f744d56729cda0ee7d28415792be6c9fb.jpg"
         },
         {
           "title": "空き巣下見か 東京など情報相次ぐ",
@@ -38,6 +30,14 @@
           "url": "https://news.yahoo.co.jp/pickup/6608209?source=rss",
           "published_at": "Wed, 30 Dec 2026 10:01:19 GMT",
           "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/38ab2e93a986b588f869f789f5d83e118c8b04f5df2b32d0885b3a754854efd6.jpg"
+        },
+        {
+          "title": "高校生の自殺増加 届かない支援",
+          "source": "ニュース",
+          "summary": "高校生の自殺増加 届かない支援に関する最新ニュースです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608285?source=rss",
+          "published_at": "Thu, 31 Dec 2026 03:45:55 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/def18fbbaf8e87a8574c74983ff85b949030fd1ad0352038401f53f770813ce4.jpg"
         }
       ]
     },
@@ -70,12 +70,12 @@
           "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2025/11/13/57dd03402a0fc353c565e0093dd899e008134ea0e32d763bef39476aa173a027.jpg"
         },
         {
-          "title": "米がキューバに追加攻撃警告 報道",
+          "title": "米キューバ系住民 期待と不安の声",
           "source": "ニュース",
-          "summary": "米がキューバに追加攻撃警告 報道に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608180?source=rss",
-          "published_at": "Wed, 30 Dec 2026 07:07:17 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/7f7134cf9e8eeda9f8933042dc610a165605a5cba17fa41d2bd0bbf041c47d4e.jpg"
+          "summary": "米キューバ系住民 期待と不安の声に関する最新ニュースです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608222?source=rss",
+          "published_at": "Wed, 30 Dec 2026 11:46:57 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/55b5796f46d3aa722a57e601b49a19217f8ec51bc01f6386b4728a955c9524d1.jpg"
         }
       ]
     },
@@ -84,36 +84,36 @@
       "label": "スポーツ",
       "items": [
         {
+          "title": "RIZIN ドンマイ川端プロMMA勝利",
+          "source": "ニュース",
+          "summary": "RIZIN ドンマイ川端プロMMA勝利に関する最新ニュースです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608312?source=rss",
+          "published_at": "Thu, 31 Dec 2026 07:52:59 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/90c99fd6a0892bb9acde4707852fe2cbb04e6486d44edf2a4e4df210aef8ff38.jpg"
+        },
+        {
+          "title": "朝倉未来門下ヒロヤ 平本丈に勝利",
+          "source": "ニュース",
+          "summary": "朝倉未来門下ヒロヤ 平本丈に勝利に関する最新ニュースです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608310?source=rss",
+          "published_at": "Thu, 31 Dec 2026 07:28:25 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/f9e822b9ade1b518ccc344f1223d015fabed4160601e789f7436d337dd403792.jpg"
+        },
+        {
+          "title": "AIE国際 PKで星稜撃破し16強入り",
+          "source": "ニュース",
+          "summary": "AIE国際 PKで星稜撃破し16強入りに関する最新ニュースです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608308?source=rss",
+          "published_at": "Thu, 31 Dec 2026 07:26:01 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/6bdac140c5b35b2a31e2f3fdc5c09cb7af275a2f45b4583b89189c62a049057c.jpg"
+        },
+        {
           "title": "はなわ長男 塙元輝デビュー戦敗北",
           "source": "ニュース",
           "summary": "はなわ長男 塙元輝デビュー戦敗北に関する最新ニュースです。",
           "url": "https://news.yahoo.co.jp/pickup/6608301?source=rss",
           "published_at": "Thu, 31 Dec 2026 06:29:39 GMT",
           "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/bd04797bafb152b8fcd07caffdba13cd42102350f92c3bc5bfab2c627205d553.jpg"
-        },
-        {
-          "title": "代表DF鈴木淳之介 結婚を発表",
-          "source": "ニュース",
-          "summary": "代表DF鈴木淳之介 結婚を発表に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608282?source=rss",
-          "published_at": "Thu, 31 Dec 2026 03:22:15 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/85c1e87ba2e12db33002f1e0dc2156f151d8bec5e8a75fcbfa39fffd8efe063d.jpg"
-        },
-        {
-          "title": "鈴木彩艶 リバプールに5失点",
-          "source": "ニュース",
-          "summary": "鈴木彩艶 リバプールに5失点に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608267?source=rss",
-          "published_at": "Thu, 31 Dec 2026 00:30:42 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/10b3e15cc2f78df23fe1d539316e8ce1bcf39e892b4aa581e6f4f35746652a6d.jpg"
-        },
-        {
-          "title": "PL学園出身 NPBに残る現役は2人",
-          "source": "ニュース",
-          "summary": "PL学園出身 NPBに残る現役は2人に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608258?source=rss",
-          "published_at": "Wed, 30 Dec 2026 23:29:40 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/2637857c6e9335f413ddeb5666d9b71aff5cee61e4476b5cd830860bacd43774.jpg"
         }
       ]
     },
@@ -121,6 +121,14 @@
       "id": "economy",
       "label": "経済",
       "items": [
+        {
+          "title": "荒天影響 新千歳発着便が34便欠航",
+          "source": "ニュース",
+          "summary": "荒天影響 新千歳発着便が34便欠航に関する最新ニュースです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608303?source=rss",
+          "published_at": "Thu, 31 Dec 2026 06:57:25 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2024/12/12/b485d9da877086e40c8da9d7e58dafa6599d7449888a9d66aad92cb2caf0cb2a.jpg"
+        },
         {
           "title": "中国車を2042年まで販売禁止 米国",
           "source": "ニュース",
@@ -130,28 +138,20 @@
           "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/5be1f6cff7eac6ca396815656c4e3809e7fa67a7478106822e40e6bcbbe1cc0f.jpg"
         },
         {
+          "title": "チョコ市場前半戦 2トップけん引",
+          "source": "ニュース",
+          "summary": "チョコ市場前半戦 2トップけん引に関する最新ニュースです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608309?source=rss",
+          "published_at": "Thu, 31 Dec 2026 07:40:00 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/269947436a18bebd0189d1fbe476ae032dc92a1cba337249507595288865a541.jpg"
+        },
+        {
           "title": "住宅ローン10年固定 3行金利下げ",
           "source": "ニュース",
           "summary": "住宅ローン10年固定 3行金利下げに関する最新ニュースです。",
           "url": "https://news.yahoo.co.jp/pickup/6608203?source=rss",
           "published_at": "Wed, 30 Dec 2026 09:21:30 GMT",
           "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2023/10/2/0ebed48cb54abc6110d02ab758eded1997bd72e43cc21e0088d13f0ab49dc9ac.jpg"
-        },
-        {
-          "title": "環境激変 倒産「過去最多」相次ぐ",
-          "source": "ニュース",
-          "summary": "環境激変 倒産「過去最多」相次ぐに関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608288?source=rss",
-          "published_at": "Thu, 31 Dec 2026 04:25:42 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2023/10/4/4fece8d401783f49f753bedf1beca89da437a2f20f863b93e9d5c63414841076.jpg"
-        },
-        {
-          "title": "グッチの社内会議流出 反発広がる",
-          "source": "ニュース",
-          "summary": "グッチの社内会議流出 反発広がるに関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608208?source=rss",
-          "published_at": "Wed, 30 Dec 2026 09:54:41 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/6d9f2a40ad83d7b10223c71bec7e6c59b44286c716061402fc36248dfd4d8885.jpg"
         }
       ]
     },
@@ -192,26 +192,111 @@
           "image_url": "https://image.itmedia.co.jp/business/articles/2612/31/cover_news004.jpg"
         }
       ]
+    },
+    {
+      "id": "consulting",
+      "label": "コンサル業界",
+      "items": [
+        {
+          "title": "2026年振り返り｜人気記事や注目記事からコンサル業界トレンドを総まとめ",
+          "source": "ニュース",
+          "summary": "2026年も残りわずかとなりましたが、当メディア「コンサルのあんなこと、こんなこと」を閲覧いただきありがとうございました。当メディアも10年目を迎え、今年も毎週何かしらのコンテンツやニュースを発信して参りました。2026… The post 2026年振り返り｜人気記事や注目記事",
+          "url": "https://consul.global/post44097/",
+          "published_at": "Thu, 24 Dec 2026 08:40:05 +0000",
+          "image_url": "https://consul.global/sndp-rstm8/wp-content/uploads/2026/12/LookBackAt2026.png"
+        },
+        {
+          "title": "2026年のコンサル案件を振り返る！AI・セキュリティ・PMOの需要拡大と単価動向",
+          "source": "ニュース",
+          "summary": "2026年も残すところわずかとなりました。生成AIの急速な普及や企業のDX推進など、コンサルティング業界を取り巻く環境は大きく変化しています。 当社が運営するコンサル案件紹介サービス「Consul Partners」では… The post 2026年のコンサル案件を振り返る！A",
+          "url": "https://consul.global/post44092/",
+          "published_at": "Tue, 22 Dec 2026 08:36:00 +0000",
+          "image_url": "https://consul.global/sndp-rstm8/wp-content/uploads/2026/12/Trend-of-Consulting-Projects2026.jpg"
+        },
+        {
+          "title": "年末年始に読むならこれ！2026年に出版されたコンサル関連書籍50冊を一挙にご紹介",
+          "source": "ニュース",
+          "summary": "2026年に出版されたコンサルティングに関する書籍を一覧で紹介していきます。 本記事で取り上げるのは、コンサルティングの思考や実務に通じる書籍が6冊、コンサルファームもしくはファームに所属するコンサルタントが著者・訳者・… The post 年末年始に読むならこれ！2026年に出",
+          "url": "https://consul.global/post43808/",
+          "published_at": "Thu, 17 Dec 2026 09:14:25 +0000",
+          "image_url": "https://consul.global/sndp-rstm8/wp-content/uploads/2026/12/Recommended-Books-for-Consultant-2627_2.png"
+        },
+        {
+          "title": "言語化力とは？コンサル流の鍛え方を3つの要素で解説｜ビジネスの基本スキル",
+          "source": "ニュース",
+          "summary": "「頭の中では分かっているのに、説明しようとすると言葉にならない」会議や資料作成の場面で、こうした経験をしたことがある人は多いと思います。考えがまとまっていないのか、言葉を知らないのか、相手の話を取り違えているのか。原因が… The post 言語化力とは？コンサル流の鍛え方を3つ",
+          "url": "https://consul.global/post43691/",
+          "published_at": "Thu, 10 Dec 2026 08:04:41 +0000",
+          "image_url": "https://consul.global/sndp-rstm8/wp-content/uploads/2026/12/Ability-to-put-in-words.png"
+        }
+      ]
+    },
+    {
+      "id": "gadget",
+      "label": "ガジェット",
+      "items": [
+        {
+          "title": "Galaxy Z Fold8が2連覇、価格据え置きのarrows Alpha2が快挙 「スマホ・オブ・ザ・イヤー2026」全配点と講評",
+          "source": "ニュース",
+          "summary": "2026年のベストスマホを決定する本企画は、ハイエンド部門とコスパ部門の2部門で審査員らが投票を行った。2026年1月1日から2026年12月14日までに発売したスマートフォンからノミネートした主要機種の中から、2026年のベストスマホを決定する。この記事では審査員の配点と好評を",
+          "url": "https://www.itmedia.co.jp/mobile/articles/2612/31/news011.html",
+          "published_at": "Thu, 31 Dec 2026 10:00:00 +0900",
+          "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/31/cover_news011.jpg"
+        },
+        {
+          "title": "オーディオテクニカのワイヤレスイヤフォンが9％オフで3万8000円に 最大45時間再生＆ノイキャン対応",
+          "source": "ニュース",
+          "summary": "オーディオテクニカのワイヤレスイヤフォン「ATH-TWX9MK3」がAmazonで販売されている。没入型ノイズキャンセリングを備え、最大45時間再生に対応する。技適マーク認証済み商品で、現在は9％オフの3万8000円で提供中だ。",
+          "url": "https://www.itmedia.co.jp/mobile/articles/2612/31/news009.html",
+          "published_at": "Thu, 31 Dec 2026 10:00:00 +0900",
+          "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/31/l_asa_amazon_01.jpg"
+        },
+        {
+          "title": "Appleがついにスマートディスプレイを出すも日本では未発売／Androidのマイナカード開始――2026年10月を振り返る",
+          "source": "ニュース",
+          "summary": "Apple Intelligenceを順次展開を始めることを受けて、Appleが初めてのスマートディスプレイ「Apple Home View」を発売することになりました。しかし、日本ではタイミングの都合で未発売となってしまいました……。",
+          "url": "https://www.itmedia.co.jp/mobile/articles/2612/30/news019.html",
+          "published_at": "Wed, 30 Dec 2026 20:00:00 +0900",
+          "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/30/cover_news019.jpg"
+        },
+        {
+          "title": "2026年のスマホ「ベストバイ」 iPhone Duo、Pixel 11 Pro Fold、Xperia 1 VIIIが変えたモバイル体験",
+          "source": "ニュース",
+          "summary": "2026年のスマートフォン市場は折りたたみ機の成熟とAI実用化、カメラ深化が交差した。筆者がベストバイに選んだのはiPhone Duo、Google Pixel 11 Pro Fold、Xperia 1 VIIIの3機種だ。実機検証と取材体験をもとに、なぜ各機種を利用しているのか",
+          "url": "https://www.itmedia.co.jp/mobile/articles/2612/30/news012.html",
+          "published_at": "Wed, 30 Dec 2026 20:00:00 +0900",
+          "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/30/cover_news012.jpg"
+        }
+      ]
     }
   ],
   "note_picks": [
     {
       "category_id": "learning",
       "category_label": "学び",
-      "title": "♯296 成功は、古くなる｜「前にも、これでうまくいった」が危険に変わる瞬間",
+      "title": "年の瀬に",
       "author": "noteクリエイター",
-      "summary": "「前回と同じやり方でいこう。実績がある」 会議で、これほど安心できる言葉はありません。反対する理由もない。 続きをみる",
-      "url": "https://note.com/kind_hyena9891/n/n2fbe96af0932",
-      "image_url": "https://assets.st-note.com/production/uploads/images/359052833/rectangle_large_type_2_af2281aafd0c9ebf203c510e91104294.jpeg?width=800"
+      "summary": "年末も押し迫った３０日の夜中、胃の痛みで目が覚めた。 寒さに弱く、冷えるとすぐお腹が痛くなる。 トイレに立った瞬間、寒気がしていることに気が付いた。 あ〜、遂に来たな。 12月中、コロナに罹った子供の看病、その他諸々で、結局大掃除もできないまま１年が終わってしまった。 で、地元に",
+      "url": "https://note.com/kyoko_traveling/n/n1003ec03bc8a",
+      "image_url": "https://assets.st-note.com/production/uploads/images/359011674/rectangle_large_type_2_78cddbaa91904fc589141e8d588830cc.jpeg?width=800"
     },
     {
       "category_id": "ai_usage",
       "category_label": "AI活用",
-      "title": "AI字幕付けで名前が全部別人になってしまった私の確認順と直し方",
+      "title": "AIがコードを書く時代、エンジニアの仕事はどう変わった？ 4つの開発実例とデジタル庁の指針",
       "author": "noteクリエイター",
-      "summary": "動画の字幕で、名前が全部別人になっていたことはありませんか。 私はAIに字幕付けを任せた動画で、登場する人の名前が、似た響きの別の言葉に置き換わっていました。文章は自然なのに、名前だけが違うのです。 この記事では、字幕の名前ミスを見つけて直すための確認順を書きます。 名前は、音だ",
-      "url": "https://note.com/yak_303/n/n9b7639fed6ec",
-      "image_url": "https://assets.st-note.com/production/uploads/images/359057254/rectangle_large_type_2_e33cd5e8a531a6f418eb253a713d15c1.png?width=800"
+      "summary": "年末のネットで、AIが設計から運用まで担うようになれば、プログラマーの仕事はなくなるのではないか、という議論が起きています。反論として、既存システムの複雑な業務や、結果に責任を持つ仕事はコードを書くことと別ではないか、という意見もあります。 この問いを、未来の職業人口の予想ではな",
+      "url": "https://note.com/rom_0001/n/nd1674cc86670",
+      "image_url": "https://assets.st-note.com/production/uploads/images/359137655/rectangle_large_type_2_d5f54f1db007ae73f37ffd853347eb3c.png?width=800"
+    },
+    {
+      "category_id": "gadget",
+      "category_label": "ガジェット",
+      "title": "【物欲の権化】2026年買ってよかった物ランキング【買いすぎ】",
+      "author": "noteクリエイター",
+      "summary": "今回は物欲の権化である私が今年2026年に買いまくった物の中から、これは買ってよかったな〜って思う物を厳選してランキング形式で10個紹介していきます。 記事にしている物、チラッと出ている物、全く今まで言及していなかった物などバラエティ豊かなランキングになったので、こいつ買い物しす",
+      "url": "https://note.com/nmtta3265/n/n9a39b18af2af",
+      "image_url": "https://assets.st-note.com/production/uploads/images/359145811/rectangle_large_type_2_83c48030db5889167f8e4569db07ff46.png?width=800"
     },
     {
       "category_id": "popular",
@@ -226,67 +311,67 @@
   "google_trends": [
     {
       "rank": 1,
-      "keyword": "議事録",
-      "traffic": "200+",
-      "description": "日本で注目されているトレンドワード「議事録」",
-      "url": "https://www.nikkei.com/article/DGXZQOGN3039X0Q6A231C2000000/",
-      "image_url": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcT8I62PLFGjqefzKAIClADCETvb0g6RPmcTGaxS5mEiOICm882I8tptvKoEzcw"
+      "keyword": "ボートレース",
+      "traffic": "2000+",
+      "description": "日本で注目されているトレンドワード「ボートレース」",
+      "url": "https://www.nikkansports.com/public_race/news/202612310001252.html",
+      "image_url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTfU816pDIYSm56yl8FD6OkwNHzIP89ML3EgWEK01A3dbaXwRXEM-VHOjfSvtM"
     },
     {
       "rank": 2,
-      "keyword": "大晦日 格闘技",
-      "traffic": "100+",
-      "description": "日本で注目されているトレンドワード「大晦日 格闘技」",
-      "url": "https://jp.rizinff.com/_ct/17885494",
-      "image_url": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSpWCzyirNQe0ltouvMBEoAYAcSA4sl7Nax2Ekl2Nzo-dusMPZRS5TEsViivEQ"
+      "keyword": "桐谷さん",
+      "traffic": "500+",
+      "description": "日本で注目されているトレンドワード「桐谷さん」",
+      "url": "https://news.yahoo.co.jp/articles/afafb0986410390a7ee0c1ba8df321803c8ae93f",
+      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3oVYcHMxD3NDr14MDNdniIqr5JUIS_1UoJakv2SfMJG9aWcE5pLeMICVIoVQ"
     },
     {
       "rank": 3,
-      "keyword": "永代供養",
-      "traffic": "100+",
-      "description": "日本で注目されているトレンドワード「永代供養」",
-      "url": "https://news.yahoo.co.jp/articles/06b4e2d11191bbd53abbdb471ee991900b548b39",
-      "image_url": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTULCLZdDSrgRumkTjv4mANC9J0KRS0yyMKbVe5NM1oqtjOnO6CjY9qeEpHjBk"
+      "keyword": "nhkホール",
+      "traffic": "200+",
+      "description": "日本で注目されているトレンドワード「nhkホール」",
+      "url": "https://news.yahoo.co.jp/pickup/6608259",
+      "image_url": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRATdys9Uy9-nxNI4eonHESMS0M9Y_qEuGIeii1dU_BtMSVc9CTtu2y8SDmxOE"
     },
     {
       "rank": 4,
-      "keyword": "富山第一",
-      "traffic": "100+",
-      "description": "日本で注目されているトレンドワード「富山第一」",
-      "url": "https://www.google.com/search?q=%E5%AF%8C%E5%B1%B1%E7%AC%AC%E4%B8%80",
+      "keyword": "中村雅俊",
+      "traffic": "200+",
+      "description": "日本で注目されているトレンドワード「中村雅俊」",
+      "url": "https://www.google.com/search?q=%E4%B8%AD%E6%9D%91%E9%9B%85%E4%BF%8A",
       "image_url": ""
     },
     {
       "rank": 5,
-      "keyword": "大分県",
-      "traffic": "100+",
-      "description": "日本で注目されているトレンドワード「大分県」",
-      "url": "https://news.yahoo.co.jp/pickup/6608159",
-      "image_url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQuULvQv_6h3p6QOMK3x67-ch3tYZ_lBnoO7AkYf6MCzYQJKEhluo02dTtrJGo"
+      "keyword": "唐沢寿明",
+      "traffic": "2000+",
+      "description": "日本で注目されているトレンドワード「唐沢寿明」",
+      "url": "https://dot.asahi.com/articles/-/300065",
+      "image_url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQUufZW0rW84tlc6WED4D_nu5tZZy2xyMHTAzd99ZALCGvdBmWOEdS4b9s1i5o"
     },
     {
       "rank": 6,
-      "keyword": "神村学園サッカー",
-      "traffic": "100+",
-      "description": "日本で注目されているトレンドワード「神村学園サッカー」",
-      "url": "https://tver.jp/episodes/epcgakw8vj",
-      "image_url": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcR8ugofZohvev2ya_fur8gCCJ6o_pWfTCL_RPSoclZ_uWXAQJgwUhBxx_Vc-gw"
+      "keyword": "富永啓生",
+      "traffic": "1000+",
+      "description": "日本で注目されているトレンドワード「富永啓生」",
+      "url": "https://news.yahoo.co.jp/articles/5268f265c86e1917e57fc01c70a0db24906433f5",
+      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpgOC7uReC5NZsFHxxk25bOZr7ofju10XH-zP6eK0KkKF_SWFyJ8SVbxa_zR4"
     },
     {
       "rank": 7,
-      "keyword": "多摩川競艇",
-      "traffic": "100+",
-      "description": "日本で注目されているトレンドワード「多摩川競艇」",
-      "url": "https://www.google.com/search?q=%E5%A4%9A%E6%91%A9%E5%B7%9D%E7%AB%B6%E8%89%87",
-      "image_url": ""
+      "keyword": "富樫勇樹",
+      "traffic": "500+",
+      "description": "日本で注目されているトレンドワード「富樫勇樹」",
+      "url": "https://news.yahoo.co.jp/articles/2475dad4c625d8a174bcfce3794a49d4c959b91d",
+      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEDJ0env74jJtu96bUUdZz_oTpJmpuZpxnUevpJZXRZErTl0b8RgISsqAjzwc"
     },
     {
       "rank": 8,
-      "keyword": "ヒロド歩美",
-      "traffic": "100+",
-      "description": "日本で注目されているトレンドワード「ヒロド歩美」",
-      "url": "https://news.yahoo.co.jp/articles/61b3a8fa2fe718a43afb99e8cf364f571725a156",
-      "image_url": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTm0nASDvUZDxBJSqt9yw8AKFuPfvBUxtpRJ6sMeP_nb9sL6aCs9ItZTgdbVcc"
+      "keyword": "西田陸浮",
+      "traffic": "200+",
+      "description": "日本で注目されているトレンドワード「西田陸浮」",
+      "url": "https://news.yahoo.co.jp/articles/246eeb606c0814389fb0739412fc82c3418353a9",
+      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM9mNr2leAnuQvFApbt_dCCy63-LzIATPyr14DbEGo2KbYR45rnvUEt5KSkwA"
     }
   ]
 }

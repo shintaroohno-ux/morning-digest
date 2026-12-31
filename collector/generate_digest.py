@@ -68,6 +68,21 @@ NEWS_FEEDS: Dict[str, Dict[str, Any]] = {
             "https://news.google.com/rss/search?q=%E7%94%9F%E6%88%90AI+OR+AI+OR+%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD&hl=ja&gl=JP&ceid=JP:ja",
         ],
     },
+    "consulting": {
+        "label": "コンサル業界",
+        "urls": [
+            "https://www.consul.global/feed/",
+            "https://news.google.com/rss/search?q=%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%AB%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0+OR+%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A5%E3%82%A2+OR+%E3%83%9E%E3%83%83%E3%82%AD%E3%83%B3%E3%82%BC%E3%83%BC+OR+%E3%83%87%E3%83%AD%E3%82%A4%E3%83%88+OR+BCG+OR+PwC&hl=ja&gl=JP&ceid=JP:ja",
+        ],
+    },
+    "gadget": {
+        "label": "ガジェット",
+        "urls": [
+            "https://rss.itmedia.co.jp/rss/2.0/mobile.xml",
+            "https://rss.itmedia.co.jp/rss/2.0/pcuser.xml",
+            "https://news.google.com/rss/search?q=%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88+OR+%E3%82%B9%E3%83%9E%E3%83%9B+OR+iPhone+OR+Pixel&hl=ja&gl=JP&ceid=JP:ja",
+        ],
+    },
 }
 
 NOTE_FEEDS: Dict[str, Dict[str, Any]] = {
@@ -84,6 +99,13 @@ NOTE_FEEDS: Dict[str, Dict[str, Any]] = {
             "https://note.com/hashtag/AI%E6%B4%BB%E7%94%A8/rss",
             "https://note.com/hashtag/%E7%94%9F%E6%88%90AI/rss",
             "https://note.com/hashtag/AI/rss",
+        ],
+    },
+    "gadget": {
+        "label": "ガジェット",
+        "urls": [
+            "https://note.com/hashtag/%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88/rss",
+            "https://note.com/hashtag/%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E7%B4%B9%E4%BB%8B/rss",
         ],
     },
     "popular": {
@@ -362,7 +384,7 @@ def build_fallback_digest(raw: Dict[str, Any], now_jst: dt.datetime) -> Dict[str
     return {
         "date": now_jst.strftime("%Y-%m-%d"),
         "generated_at": now_jst.isoformat(),
-        "briefing": f"{now_jst.strftime('%m月%d日')}の朝刊ダイジェストをお届けします。主要ニュース5ジャンル、noteおすすめ3記事、Googleトレンドをチェックしましょう。",
+        "briefing": f"{now_jst.strftime('%m月%d日')}の朝刊ダイジェストをお届けします。主要ニュース7ジャンル、noteおすすめ4記事、Googleトレンドをチェックしましょう。",
         "news_categories": news_sections,
         "note_picks": note_picks,
         "google_trends": trends,
@@ -390,13 +412,13 @@ def curate_with_gemini(raw: Dict[str, Any], now_jst: dt.datetime) -> Optional[Di
         published_at: str = Field(default="", description="公開日時")
 
     class NewsCategory(BaseModel):
-        id: str = Field(description="domestic, international, sports, economy, ai のいずれか")
-        label: str = Field(description="国内, 国際, スポーツ, 経済, AI のいずれか")
+        id: str = Field(description="domestic, international, sports, economy, ai, consulting, gadget のいずれか")
+        label: str = Field(description="国内, 国際, スポーツ, 経済, AI, コンサル業界, ガジェット のいずれか")
         items: List[NewsItem] = Field(description="3〜5件の厳選された主要ニュース")
 
     class NotePick(BaseModel):
-        category_id: str = Field(description="learning, ai_usage, popular のいずれか")
-        category_label: str = Field(description="学び, AI活用, 今人気のある記事 のいずれか")
+        category_id: str = Field(description="learning, ai_usage, gadget, popular のいずれか")
+        category_label: str = Field(description="学び, AI活用, ガジェット, 今人気のある記事 のいずれか")
         title: str = Field(description="note記事のタイトル")
         author: str = Field(description="著者名（不明なら 'noteクリエイター'）")
         summary: str = Field(description="おすすめ理由を含む80〜120文字程度の日本語要約")
@@ -412,10 +434,10 @@ def curate_with_gemini(raw: Dict[str, Any], now_jst: dt.datetime) -> Optional[Di
     class DailyDigest(BaseModel):
         briefing: str = Field(description="今朝の全体ハイライトを2文以内でまとめた挨拶コメント")
         news_categories: List[NewsCategory] = Field(
-            description="domestic(国内), international(国際), sports(スポーツ), economy(経済), ai(AI) の順で全5カテゴリ"
+            description="domestic(国内), international(国際), sports(スポーツ), economy(経済), ai(AI), consulting(コンサル業界), gadget(ガジェット) の順で全7カテゴリ"
         )
         note_picks: List[NotePick] = Field(
-            description="learning(学び), ai_usage(AI活用), popular(今人気のある記事) の順で各1件ずつ計3件"
+            description="learning(学び), ai_usage(AI活用), gadget(ガジェット), popular(今人気のある記事) の順で各1件ずつ計4件"
         )
         google_trends: List[TrendItem] = Field(description="Googleトレンドの上位5〜8件")
 
@@ -424,15 +446,18 @@ def curate_with_gemini(raw: Dict[str, Any], now_jst: dt.datetime) -> Optional[Di
 
 ## 厳守ルール
 1. **URLは必ず入力データに含まれるものを一字一句変えずにそのまま使うこと（捏造禁止）**。
-2. ニュースは以下の5ジャンルすべてを含め、各ジャンル **3〜5件** 厳選すること:
+2. ニュースは以下の7ジャンルすべてを含め、各ジャンル **3〜5件** 厳選すること:
    - `domestic`（国内）
    - `international`（国際）
    - `sports`（スポーツ）
    - `economy`（経済）
    - `ai`（AI）
-3. note は以下の3カテゴリから **各1件ずつ（計3件）** ピックアップすること:
+   - `consulting`（コンサル業界）
+   - `gadget`（ガジェット）
+3. note は以下の4カテゴリから **各1件ずつ（計4件）** ピックアップすること:
    - `learning`（学び）
    - `ai_usage`（AI活用）
+   - `gadget`（ガジェット）
    - `popular`（今人気のある記事）
 4. Googleトレンドは上位5〜8件を、忙しい朝でもすぐ理解できる一言解説つきでまとめること。
 5. 入力が空のカテゴリがある場合は、空リストで返してよい（架空の記事を作らないこと）。

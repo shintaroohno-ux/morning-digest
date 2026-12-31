@@ -176,7 +176,9 @@ fun DigestScreen(viewModel: DigestViewModel) {
                         DigestTab.INTERNATIONAL,
                         DigestTab.SPORTS,
                         DigestTab.ECONOMY,
-                        DigestTab.AI -> CategoryPalette.forNews(tab.id, darkTheme).accent
+                        DigestTab.AI,
+                        DigestTab.CONSULTING,
+                        DigestTab.GADGET -> CategoryPalette.forNews(tab.id, darkTheme).accent
                         DigestTab.NOTE -> CategoryPalette.forNote(darkTheme).accent
                         DigestTab.TRENDS -> CategoryPalette.forTrend(darkTheme).accent
                         else -> MaterialTheme.colorScheme.primary
@@ -354,7 +356,7 @@ private fun DigestContentList(
                 if (notes.isNotEmpty()) {
                     item {
                         SectionHeader(
-                            title = "今日の note おすすめ（3選）",
+                            title = "今日の note おすすめ（4選）",
                             accentColor = CategoryPalette.forNote(darkTheme).accent
                         )
                     }
@@ -410,7 +412,7 @@ private fun DigestContentList(
                 val noteStyle = CategoryPalette.forNote(darkTheme)
                 item {
                     SectionHeader(
-                        title = "note ピックアップ（学び・AI活用・人気記事）",
+                        title = "note ピックアップ（学び・AI活用・ガジェット・人気記事）",
                         accentColor = noteStyle.accent
                     )
                 }

@@ -21,6 +21,8 @@ enum class DigestTab(val id: String, val label: String) {
     SPORTS("sports", "スポーツ"),
     ECONOMY("economy", "経済"),
     AI("ai", "AI"),
+    CONSULTING("consulting", "コンサル業界"),
+    GADGET("gadget", "ガジェット"),
     NOTE("note", "note"),
     TRENDS("trends", "トレンド"),
     BOOKMARKS("bookmarks", "保存済み")
