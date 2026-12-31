@@ -1,43 +1,43 @@
 {
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T17:35:00.173429+09:00",
-  "briefing": "12月31日の朝刊ダイジェストをお届けします。主要ニュース7ジャンル、noteおすすめ4記事、Googleトレンドをチェックしましょう。",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T06:07:44.863373+09:00",
+  "briefing": "新年あけましておめでとうございます。2027年元日の今朝は、首相の年頭所感や北海道から北陸にかけての大雪への警戒、米露首脳による和平交渉の調整、さらには2027年の技術トレンド展望やスマホ年間ベスト企画など、年始のスタートにふさわしい重要ニュースを厳選してお届けします。",
   "news_categories": [
     {
       "id": "domestic",
       "label": "国内",
       "items": [
         {
-          "title": "元日～大雪予想 予定変更も検討を",
-          "source": "ニュース",
-          "summary": "元日～大雪予想 予定変更も検討をに関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608298?source=rss",
-          "published_at": "Thu, 31 Dec 2026 05:45:33 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/11028321e5b099569d630880e79f3e258e518931bf795939fe92c13605d82607.jpg"
+          "title": "首相が年頭所感を発表「不安を希望に変える」",
+          "source": "Yahoo!ニュース",
+          "summary": "2027年の年頭にあたり首相が年頭所感を発表し、国民が抱える「不安を希望に変える」との姿勢を示しました。新年を迎えた政権の方針や国内外の課題への向き合い方が注目されており、詳細な所感の内容は元記事で確認できます。",
+          "url": "https://news.yahoo.co.jp/pickup/6608389?source=rss",
+          "published_at": "Thu, 31 Dec 2026 15:27:35 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/65d164cd69e08bb5331f96358212c2ad7d21ba583fcf1212211fd80fa2dca6b5.jpg"
         },
         {
-          "title": "元日は全国的に大荒れ 移動時注意",
-          "source": "ニュース",
-          "summary": "元日は全国的に大荒れ 移動時注意に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608318?source=rss",
-          "published_at": "Thu, 31 Dec 2026 08:33:35 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/93b3af51185de376c302b4ef547a776f744d56729cda0ee7d28415792be6c9fb.jpg"
+          "title": "北海道から北陸で警報級の大雪の恐れ",
+          "source": "Yahoo!ニュース",
+          "summary": "元日にかけて北海道から北陸の広い範囲で警報級の大雪となる恐れがあると伝えられています。帰省や初詣などで移動が多くなる時期のため、最新の気象情報や交通機関への影響に十分注意し、安全な行動を心がける必要があります。",
+          "url": "https://news.yahoo.co.jp/pickup/6608348?source=rss",
+          "published_at": "Thu, 31 Dec 2026 11:10:02 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/5c0c7dfd817408a6ae2c86368c49b817b6917c33939a1668162741cabf66bf62.jpg"
         },
         {
-          "title": "空き巣下見か 東京など情報相次ぐ",
-          "source": "ニュース",
-          "summary": "空き巣下見か 東京など情報相次ぐに関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608209?source=rss",
-          "published_at": "Wed, 30 Dec 2026 10:01:19 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/38ab2e93a986b588f869f789f5d83e118c8b04f5df2b32d0885b3a754854efd6.jpg"
+          "title": "海外首脳に高市氏を騙る偽連絡を確認",
+          "source": "Yahoo!ニュース",
+          "summary": "海外の首脳に対し、高市氏になりすました偽の連絡が届いていたことが確認されたと報じられています。外交や安全保障上のリスクにもつながりかねない悪質ななりすまし事案として、経緯や対策の動向が注視されています。",
+          "url": "https://news.yahoo.co.jp/pickup/6608364?source=rss",
+          "published_at": "Thu, 31 Dec 2026 13:10:36 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/aa81216418ada3dd5c4064b8ecce9ec94ef1a581f910b4a28030f1953b703a14.jpg"
         },
         {
-          "title": "高校生の自殺増加 届かない支援",
-          "source": "ニュース",
-          "summary": "高校生の自殺増加 届かない支援に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608285?source=rss",
-          "published_at": "Thu, 31 Dec 2026 03:45:55 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/def18fbbaf8e87a8574c74983ff85b949030fd1ad0352038401f53f770813ce4.jpg"
+          "title": "総裁選、対立候補が現れるかが今後の焦点に",
+          "source": "Yahoo!ニュース",
+          "summary": "今後の政局を大きく左右する総裁選をめぐり、対立候補が現れるかどうかが最大の焦点になっていると報じられています。党内の動きや各陣営の駆け引きがどう進展するか、2027年の国内政治で注目されるポイントです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608382?source=rss",
+          "published_at": "Thu, 31 Dec 2026 14:54:54 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/f5f0c0c2f3095d51537e8c5380a490b6a0c8098ca361f5922ef4e6dd3f217d17.jpg"
         }
       ]
     },
@@ -46,36 +46,36 @@
       "label": "国際",
       "items": [
         {
-          "title": "キューバ大統領 米国に降伏しない",
-          "source": "ニュース",
-          "summary": "キューバ大統領 米国に降伏しないに関する最新ニュースです。",
+          "title": "米露首脳、ウクライナ和平交渉の再開へ調整",
+          "source": "Yahoo!ニュース",
+          "summary": "アメリカとロシアの両首脳が、ウクライナ情勢をめぐる和平交渉の再開に向けて調整を進めていると報じられています。長期化する紛争の転換点となり得るか、関係国や国際社会の反応を含め今後の交渉の行方が注目されます。",
+          "url": "https://news.yahoo.co.jp/pickup/6608266?source=rss",
+          "published_at": "Thu, 31 Dec 2026 00:21:27 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/cb1ceadc6ac00a609f6fde9f5af226ebd8821279a28b0f4cfd3afb9f6d9fd7cb.jpg"
+        },
+        {
+          "title": "キューバ大統領「米国に降伏しない」と強調",
+          "source": "Yahoo!ニュース",
+          "summary": "アメリカとの緊張が報じられるなか、キューバの大統領が「米国に降伏しない」との強硬な姿勢を示したと伝えられています。米国内の対応や周辺国への影響も含め、中南米の安全保障情勢に強い関心が集まっています。",
           "url": "https://news.yahoo.co.jp/pickup/6608276?source=rss",
           "published_at": "Thu, 31 Dec 2026 02:07:25 GMT",
           "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/7213623bf2c93d171cbdb8295ac6bfd38a3a8ada8761122d5b05b58e8a83bdff.jpg"
         },
         {
-          "title": "キューバ攻撃 バンス副大統領沈黙",
-          "source": "ニュース",
-          "summary": "キューバ攻撃 バンス副大統領沈黙に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608270?source=rss",
-          "published_at": "Thu, 31 Dec 2026 01:12:10 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/80557d5277c8c2eb42a770ff288a27ae199eb342cd7f32d0314b168e1a4216aa.jpg"
+          "title": "カシミールで大規模雪崩が発生、65人死亡",
+          "source": "Yahoo!ニュース",
+          "summary": "カシミール地方で大規模な雪崩が発生し、65人が死亡する甚大な被害が確認されたと報じられています。冬の厳しい気象条件のもとでの災害となり、被害の全体像や現地での救助・復旧活動の進展が懸念されています。",
+          "url": "https://news.yahoo.co.jp/pickup/6608378?source=rss",
+          "published_at": "Thu, 31 Dec 2026 13:58:06 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/bba91d600b9cab81d96fa6d787d737a514fd21164b3bffc8beb8ce1916829319.jpg"
         },
         {
-          "title": "キューバ攻撃制限 米下院採決調整",
-          "source": "ニュース",
-          "summary": "キューバ攻撃制限 米下院採決調整に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608215?source=rss",
-          "published_at": "Wed, 30 Dec 2026 10:52:03 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2025/11/13/57dd03402a0fc353c565e0093dd899e008134ea0e32d763bef39476aa173a027.jpg"
-        },
-        {
-          "title": "米キューバ系住民 期待と不安の声",
-          "source": "ニュース",
-          "summary": "米キューバ系住民 期待と不安の声に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608222?source=rss",
-          "published_at": "Wed, 30 Dec 2026 11:46:57 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/30/55b5796f46d3aa722a57e601b49a19217f8ec51bc01f6386b4728a955c9524d1.jpg"
+          "title": "英国、2009年以降生まれへのたばこ販売を禁止",
+          "source": "Yahoo!ニュース",
+          "summary": "イギリスで、2009年以降に生まれた世代を対象にたばこの販売を禁止する動きが報じられています。将来の喫煙率を大幅に引き下げる狙いの先進的な公衆衛生政策として、世界各国の規制論議にも影響を与えそうです。",
+          "url": "https://news.yahoo.co.jp/pickup/6608332?source=rss",
+          "published_at": "Thu, 31 Dec 2026 09:47:55 GMT",
+          "image_url": "https://s.yimg.jp/images/news-web/versions/20261225-3c79bfb/all/images/ogp_default.png"
         }
       ]
     },
@@ -84,36 +84,36 @@
       "label": "スポーツ",
       "items": [
         {
-          "title": "RIZIN ドンマイ川端プロMMA勝利",
-          "source": "ニュース",
-          "summary": "RIZIN ドンマイ川端プロMMA勝利に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608312?source=rss",
-          "published_at": "Thu, 31 Dec 2026 07:52:59 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/90c99fd6a0892bb9acde4707852fe2cbb04e6486d44edf2a4e4df210aef8ff38.jpg"
+          "title": "ボクシング井岡一翔が引退表明「これ以上できない」",
+          "source": "Yahoo!ニュース",
+          "summary": "プロボクシングの井岡一翔選手が「これ以上できない」と語り、現役引退を表明しました。大みそかの再起戦で敗北を喫したことを受けた決断と伝えられており、日本ボクシング界を牽引してきた名王者の節目となります。",
+          "url": "https://news.yahoo.co.jp/pickup/6608386?source=rss",
+          "published_at": "Thu, 31 Dec 2026 14:45:45 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/937826941e1185d12553f598769f94b35157a498e6899786f02ade0fd10ded03.jpg"
         },
         {
-          "title": "朝倉未来門下ヒロヤ 平本丈に勝利",
-          "source": "ニュース",
-          "summary": "朝倉未来門下ヒロヤ 平本丈に勝利に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608310?source=rss",
-          "published_at": "Thu, 31 Dec 2026 07:28:25 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/f9e822b9ade1b518ccc344f1223d015fabed4160601e789f7436d337dd403792.jpg"
+          "title": "秋元強真が初の一本負け、試合後に号泣",
+          "source": "Yahoo!ニュース",
+          "summary": "格闘技の注目戦で秋元強真選手がキャリア初の一本負けを喫し、試合後に号泣したと報じられています。期待の若手として注目されてきただけに、今回の敗戦を糧に今後どのような再起を図るのかファンから関心が寄せられています。",
+          "url": "https://news.yahoo.co.jp/pickup/6608371?source=rss",
+          "published_at": "Thu, 31 Dec 2026 13:43:49 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/448bd4c1c8ebe2cc91cdd45fc5c90f2867d097ebbe7bca985c6986ae988e9091.jpg"
         },
         {
-          "title": "AIE国際 PKで星稜撃破し16強入り",
-          "source": "ニュース",
-          "summary": "AIE国際 PKで星稜撃破し16強入りに関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608308?source=rss",
-          "published_at": "Thu, 31 Dec 2026 07:26:01 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/6bdac140c5b35b2a31e2f3fdc5c09cb7af275a2f45b4583b89189c62a049057c.jpg"
+          "title": "MMA引退の青木真也、桜庭大世に勝利",
+          "source": "Yahoo!ニュース",
+          "summary": "総合格闘技（MMA）からの引退を控えた青木真也選手が、桜庭大世選手との一戦に勝利したと報じられています。ベテランとしての意地と実力を見せた節目の試合は、年末の格闘技ファンにとって大きな話題となりました。",
+          "url": "https://news.yahoo.co.jp/pickup/6608358?source=rss",
+          "published_at": "Thu, 31 Dec 2026 12:02:03 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/3b3b90102b0d8809e71081980fc528c810ff635e0d51c0045e2f4f56a2830b07.jpg"
         },
         {
-          "title": "はなわ長男 塙元輝デビュー戦敗北",
-          "source": "ニュース",
-          "summary": "はなわ長男 塙元輝デビュー戦敗北に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608301?source=rss",
-          "published_at": "Thu, 31 Dec 2026 06:29:39 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/bd04797bafb152b8fcd07caffdba13cd42102350f92c3bc5bfab2c627205d553.jpg"
+          "title": "GK鈴木彩艶、リバプール戦で5失点",
+          "source": "Yahoo!ニュース",
+          "summary": "サッカー日本代表GKの鈴木彩艶選手が、強豪リバプールとの試合で5失点を喫したと報じられています。世界トップレベルの攻撃陣を相手に厳しい結果となった一戦であり、今後の立て直しと成長に注目が集まります。",
+          "url": "https://news.yahoo.co.jp/pickup/6608267?source=rss",
+          "published_at": "Thu, 31 Dec 2026 00:30:42 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/10b3e15cc2f78df23fe1d539316e8ce1bcf39e892b4aa581e6f4f35746652a6d.jpg"
         }
       ]
     },
@@ -122,36 +122,36 @@
       "label": "経済",
       "items": [
         {
-          "title": "荒天影響 新千歳発着便が34便欠航",
-          "source": "ニュース",
-          "summary": "荒天影響 新千歳発着便が34便欠航に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608303?source=rss",
-          "published_at": "Thu, 31 Dec 2026 06:57:25 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2024/12/12/b485d9da877086e40c8da9d7e58dafa6599d7449888a9d66aad92cb2caf0cb2a.jpg"
+          "title": "元日の大雪予報に伴う鉄道・フライト最新情報",
+          "source": "Yahoo!ニュース",
+          "summary": "元日の大雪予報を受け、最新の鉄道運行情報やフライト情報がまとめられています。災害や悪天候による交通機関のダイヤ乱れや欠航などの影響を確認できるため、年始に移動を予定している方は事前の確認が重要です。",
+          "url": "https://news.yahoo.co.jp/pickup/6608376?source=rss",
+          "published_at": "Thu, 31 Dec 2026 14:16:45 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2022/9/1/emergency_32.png"
         },
         {
-          "title": "中国車を2042年まで販売禁止 米国",
-          "source": "ニュース",
-          "summary": "中国車を2042年まで販売禁止 米国に関する最新ニュースです。",
+          "title": "米国、中国車を2042年まで販売禁止へ",
+          "source": "Yahoo!ニュース",
+          "summary": "アメリカが中国車の販売を2042年まで禁止すると報じられています。米中間の貿易摩擦や自動車産業のサプライチェーン、EV市場の勢力図に長期的な影響を及ぼす可能性が高い重大ニュースとして注目されています。",
           "url": "https://news.yahoo.co.jp/pickup/6608291?source=rss",
           "published_at": "Thu, 31 Dec 2026 04:53:48 GMT",
           "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/5be1f6cff7eac6ca396815656c4e3809e7fa67a7478106822e40e6bcbbe1cc0f.jpg"
         },
         {
-          "title": "チョコ市場前半戦 2トップけん引",
-          "source": "ニュース",
-          "summary": "チョコ市場前半戦 2トップけん引に関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608309?source=rss",
-          "published_at": "Thu, 31 Dec 2026 07:40:00 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/269947436a18bebd0189d1fbe476ae032dc92a1cba337249507595288865a541.jpg"
+          "title": "スバルの国内向けインプレッサが生産終了へ",
+          "source": "Yahoo!ニュース",
+          "summary": "国内向けの「インプレッサ」が生産終了となる見通しであることが報じられています。長年にわたり親しまれてきた代表モデルの節目とあって、自動車市場での位置づけや今後のラインナップ展開に高い関心が集まっています。",
+          "url": "https://news.yahoo.co.jp/pickup/6608391?source=rss",
+          "published_at": "Thu, 31 Dec 2026 15:32:18 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/89e3d8f31d156fa5ec17ed19ac7609eec877c54b1e3f4fa6f8e9866f3eee1d94.jpg"
         },
         {
-          "title": "住宅ローン10年固定 3行金利下げ",
-          "source": "ニュース",
-          "summary": "住宅ローン10年固定 3行金利下げに関する最新ニュースです。",
-          "url": "https://news.yahoo.co.jp/pickup/6608203?source=rss",
-          "published_at": "Wed, 30 Dec 2026 09:21:30 GMT",
-          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/eternal/2023/10/2/0ebed48cb54abc6110d02ab758eded1997bd72e43cc21e0088d13f0ab49dc9ac.jpg"
+          "title": "ケリングCEOが謝罪、顧客への発言めぐり",
+          "source": "Yahoo!ニュース",
+          "summary": "高級ブランドグループ・ケリングのCEOが、顧客への発言をめぐり謝罪したと報じられています。ブランドイメージを重視するラグジュアリー業界において、トップの発言が与えた影響や信頼回復に向けた対応が注視されます。",
+          "url": "https://news.yahoo.co.jp/pickup/6608331?source=rss",
+          "published_at": "Thu, 31 Dec 2026 09:34:34 GMT",
+          "image_url": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/31/ac8e3cf23995263f6964649a8d3fb1c3e8bfdf68ac18ccf2cb37864e3a6d720e.jpg"
         }
       ]
     },
@@ -160,36 +160,44 @@
       "label": "AI",
       "items": [
         {
-          "title": "ChatGPT vs. Google検索──どっちで調べるのが学習効果が高い？ 8日間の実験で検証した研究",
-          "source": "ニュース",
-          "summary": "米ジョージア工科大学やミシガン大学などに所属する研究者らが発表した論文「Learning by Chatting? Investigating the Impact of Generative AI on Information Seeking and Learning」は、AI",
+          "title": "ChatGPT対Google検索、どちらの学習効果が高いか実験で検証",
+          "source": "ITmedia NEWS",
+          "summary": "米ジョージア工科大学やミシガン大学などの研究者らが、AIチャットbotと検索エンジンの学習効果を比較する8日間の実験論文を発表しました。日常の情報収集や学習スタイルに生成AIをどう組み込むかを考える示唆に富む内容です。",
           "url": "https://www.itmedia.co.jp/news/article/2612/31/2000004461/",
           "published_at": "Thu, 31 Dec 2026 12:00:00 +0900",
           "image_url": "https://www.itmedia.co.jp/news/article/ogp/2612/31/2000004461/830627/2048"
         },
         {
-          "title": "PC作業でAIを開いて打ち込む手間、ボタンと声で減らせるか Gensparkの新デバイスを試す",
-          "source": "ニュース",
-          "summary": "スマホなら口元に寄せるだけの音声入力も、PCではそうもいかない。そこで欲しくなるのが、5つのボタンとマイクを備えた「SecondBrain VoicePad」だ。声でAIに仕事を頼み、選んだ英文をその場で訳し、会議も議事録にする。便利な機能が多すぎて、今度はボタンが足りない。発売",
+          "title": "ボタンと声でAIに指示できる新デバイスを実機レビュー",
+          "source": "ITmedia NEWS",
+          "summary": "PC作業中にAIを開いて入力する手間を減らす5ボタン・マイク搭載端末「SecondBrain VoicePad」の発売前サンプルを検証した記事です。音声での作業依頼や英文翻訳、議事録作成などGenspark連携の実用性を紹介しています。",
           "url": "https://www.itmedia.co.jp/news/article/2612/31/2000004474/",
           "published_at": "Thu, 31 Dec 2026 10:00:00 +0900",
           "image_url": "https://www.itmedia.co.jp/news/article/ogp/2612/31/2000004474/10016195/2048"
         },
         {
-          "title": "池田泉州銀行が見直した営業データの残し方 「Excel転記」に頼らない仕組みとは",
-          "source": "ニュース",
-          "summary": "池田泉州銀行では、顧客情報がExcelや担当者の記憶に分散し、営業記録の質や量にもばらつきがあった。SalesforceとbellSalesAIの連携によって、現場の入力負担を抑えながら営業データを蓄積する仕組みに変えたという。",
-          "url": "https://kn.itmedia.co.jp/kn/article/2612/31/2000004480/",
-          "published_at": "Thu, 31 Dec 2026 09:23:52 +0900",
-          "image_url": "https://kn.itmedia.co.jp/kn/article/ogp/2612/31/2000004480/10016225/2048"
+          "title": "Google、「Gemini 4」の2モデルでコード流出を公表",
+          "source": "ITmedia / キーマンズネット",
+          "summary": "米Googleは、AIモデル「Gemini 4 Hydrogen」と「Gemini 4 Carbon」に関するコードが外部流出したと公表しました。原因は独立したクラウドテスト環境への不正侵入とされており、AI開発基盤のセキュリティ課題が浮き彫りになっています。",
+          "url": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004478/",
+          "published_at": "Wed, 30 Dec 2026 09:00:20 +0900",
+          "image_url": "https://kn.itmedia.co.jp/kn/article/ogp/2612/30/2000004478/10016218/2048"
         },
         {
-          "title": "生成AIの「モデル」「ハーネス」「アプリ」どう違う？ 知れば納得、AIシステムの仕組み",
-          "source": "ニュース",
-          "summary": "一口に「生成AI」と言っても、その内側には「モデル」「ハーネス」「アプリ」という3つのレイヤーに分かれています。それぞれどのような役割なのでしょうか。",
-          "url": "https://www.itmedia.co.jp/business/articles/2612/31/news004.html",
-          "published_at": "Thu, 31 Dec 2026 08:00:00 +0900",
-          "image_url": "https://image.itmedia.co.jp/business/articles/2612/31/cover_news004.jpg"
+          "title": "米投資家が解説する2027年の技術トレンド10選と日本の勝機",
+          "source": "ITmedia ビジネスオンライン",
+          "summary": "OpenAIやSpaceXへの出資実績を持つ米投資家が、AIが席巻した2026年に続き2027年に注目される10のキーワードを解説しています。半導体や防衛、宇宙といった領域で日本がどう勝機を見出すかが語られる必見の年頭記事です。",
+          "url": "https://www.itmedia.co.jp/business/articles/2612/30/news001.html",
+          "published_at": "Wed, 30 Dec 2026 08:00:00 +0900",
+          "image_url": "https://image.itmedia.co.jp/business/articles/2612/30/cover_news001.jpg"
+        },
+        {
+          "title": "富士通が描く「空間を理解するフィジカルAI」の正体",
+          "source": "ITmedia ビジネスオンライン",
+          "summary": "ロボットや車両にAIを組み込み現実世界で動かす「フィジカルAI」への関心が高まっています。富士通の時田隆仁社長は人に応じて振る舞う技術の全産業展開を重視しており、直面する本質的課題と今後の展望を掘り下げています。",
+          "url": "https://www.itmedia.co.jp/business/articles/2612/30/news007.html",
+          "published_at": "Wed, 30 Dec 2026 08:00:00 +0900",
+          "image_url": "https://image.itmedia.co.jp/business/articles/2612/30/cover_news007.jpg"
         }
       ]
     },
@@ -198,36 +206,40 @@
       "label": "コンサル業界",
       "items": [
         {
-          "title": "2026年振り返り｜人気記事や注目記事からコンサル業界トレンドを総まとめ",
-          "source": "ニュース",
-          "summary": "2026年も残りわずかとなりましたが、当メディア「コンサルのあんなこと、こんなこと」を閲覧いただきありがとうございました。当メディアも10年目を迎え、今年も毎週何かしらのコンテンツやニュースを発信して参りました。2026… The post 2026年振り返り｜人気記事や注目記事",
-          "url": "https://consul.global/post44097/",
-          "published_at": "Thu, 24 Dec 2026 08:40:05 +0000",
-          "image_url": "https://consul.global/sndp-rstm8/wp-content/uploads/2026/12/LookBackAt2026.png"
+          "title": "PwC、技術と産業構造の変化を50テーマで俯瞰するレポート公開",
+          "source": "PwC",
+          "summary": "PwCが「Tech Intelligence Report 2027年1月版」を公開しました。新年の事業戦略や経営企画を考えるうえで押さえておきたい、最新テクノロジーと産業構造の変化を50のテーマで体系的に俯瞰できる注目資料です。",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRGhxRHAxcFIza0R1aDZGRmVLRHIwQ2xRaXBVbVB1NF9rbWkwZW85anczNXJSMWtsSm85Z3RZelFXMG1meTE4WDExNTNKTURKbm5HV0J0QTNsLUFLMU53VV9mbFJCZFNIQjh3OXlPX3BqOEhWNVRxbUZhWUU0eGh2MXVTV2xqd3dzT3lUdzRBRXk?oc=5",
+          "published_at": "Thu, 31 Dec 2026 11:33:46 GMT"
         },
         {
-          "title": "2026年のコンサル案件を振り返る！AI・セキュリティ・PMOの需要拡大と単価動向",
-          "source": "ニュース",
-          "summary": "2026年も残すところわずかとなりました。生成AIの急速な普及や企業のDX推進など、コンサルティング業界を取り巻く環境は大きく変化しています。 当社が運営するコンサル案件紹介サービス「Consul Partners」では… The post 2026年のコンサル案件を振り返る！A",
+          "title": "デロイトの大規模組織改革と人員整理をめぐる特集報道",
+          "source": "ダイヤモンド・オンライン",
+          "summary": "デロイトが若手層を対象とした大規模な組織改革や人員整理に動いているとされる特集記事が注目を集めています。ビジネス部門の半減など異例の施策がはらむリスクが取り上げられており、大手ファームの構造変化を映す話題です。",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9BaGJQZ3I4R3VfR2dEamtPZWJTX1I5dnBEcExfemxpei1xN2d3RnhPalZxY2prQ0xqelpZczBCeUNZNUF0Z3JySk1mdWI?oc=5",
+          "published_at": "Sat, 26 Dec 2026 21:45:00 GMT"
+        },
+        {
+          "title": "KPMGコンサルティング、ビジネスイノベーションの取組みを紹介",
+          "source": "kpmg.com",
+          "summary": "KPMGコンサルティングが推進しているビジネスイノベーションの取り組みを紹介する公式情報です。変化の激しい経営環境において、企業変革や新規事業創出を支援するコンサルティングファームのアプローチを知る手がかりとなります。",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9abHBEMlM5aW1hRTRJRU1WV0cxazlhYWFEa0RFdG9mbG9IN2tGWjlpeHJjMk5tYUltLWo1NmNjZjZsSWNRMV8zSDlrVHpWbGRVZkswMHZ0S3V4UlFPb05uSlpNSE9ZaWRYN0FCN2R3WXpWRU8zRG0yb2d3?oc=5",
+          "published_at": "Fri, 25 Dec 2026 08:00:00 GMT"
+        },
+        {
+          "title": "2026年のコンサル案件振り返り、AI・セキュリティ・PMOが拡大",
+          "source": "コンサルのあんなこと、こんなこと",
+          "summary": "生成AIの普及や企業のDX推進を背景に変化した2026年のコンサルティング案件市場を総括した記事です。案件紹介サービスの視点から、需要が拡大したAI・セキュリティ・PMO領域のトレンドや単価動向を振り返っています。",
           "url": "https://consul.global/post44092/",
           "published_at": "Tue, 22 Dec 2026 08:36:00 +0000",
           "image_url": "https://consul.global/sndp-rstm8/wp-content/uploads/2026/12/Trend-of-Consulting-Projects2026.jpg"
         },
         {
-          "title": "年末年始に読むならこれ！2026年に出版されたコンサル関連書籍50冊を一挙にご紹介",
-          "source": "ニュース",
-          "summary": "2026年に出版されたコンサルティングに関する書籍を一覧で紹介していきます。 本記事で取り上げるのは、コンサルティングの思考や実務に通じる書籍が6冊、コンサルファームもしくはファームに所属するコンサルタントが著者・訳者・… The post 年末年始に読むならこれ！2026年に出",
-          "url": "https://consul.global/post43808/",
-          "published_at": "Thu, 17 Dec 2026 09:14:25 +0000",
-          "image_url": "https://consul.global/sndp-rstm8/wp-content/uploads/2026/12/Recommended-Books-for-Consultant-2627_2.png"
-        },
-        {
-          "title": "言語化力とは？コンサル流の鍛え方を3つの要素で解説｜ビジネスの基本スキル",
-          "source": "ニュース",
-          "summary": "「頭の中では分かっているのに、説明しようとすると言葉にならない」会議や資料作成の場面で、こうした経験をしたことがある人は多いと思います。考えがまとまっていないのか、言葉を知らないのか、相手の話を取り違えているのか。原因が… The post 言語化力とは？コンサル流の鍛え方を3つ",
-          "url": "https://consul.global/post43691/",
-          "published_at": "Thu, 10 Dec 2026 08:04:41 +0000",
-          "image_url": "https://consul.global/sndp-rstm8/wp-content/uploads/2026/12/Ability-to-put-in-words.png"
+          "title": "アクセンチュア米州CEO解雇と22億円超没収が示す教訓",
+          "source": "WSJ",
+          "summary": "ウォール・ストリート・ジャーナルが、アクセンチュア米州CEOの解雇と22億円超の没収事案から得られる教訓を取り上げています。グローバルなプロフェッショナルファームにおけるガバナンスや経営責任の重みを問う記事です。",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPV3Z5VVNlb2QtZEtIbTZjQ0hPdUE3TEd0OXRSWE1CTnVsVVJnTDBqdDlkT25QbUNsRVd3MU1KMVVfSXB3VVdwUnk2TTZSaFc1U3J2ZFRQZWMzZHpnV0E0T0szdzduVXdXYzU2QVdCaWpydHhwMXNVUXZudEo4UHMzSVJEVTUwMGh4NjJudWJHd0U5Rk1tUFM3VDFiRUgyXzZxNHlsZ3BxU0NaRFBXTDE1ckJYblJvNWs?oc=5",
+          "published_at": "Thu, 10 Dec 2026 08:00:00 GMT"
         }
       ]
     },
@@ -236,36 +248,36 @@
       "label": "ガジェット",
       "items": [
         {
-          "title": "Galaxy Z Fold8が2連覇、価格据え置きのarrows Alpha2が快挙 「スマホ・オブ・ザ・イヤー2026」全配点と講評",
-          "source": "ニュース",
-          "summary": "2026年のベストスマホを決定する本企画は、ハイエンド部門とコスパ部門の2部門で審査員らが投票を行った。2026年1月1日から2026年12月14日までに発売したスマートフォンからノミネートした主要機種の中から、2026年のベストスマホを決定する。この記事では審査員の配点と好評を",
+          "title": "「スマホ・オブ・ザ・イヤー2026」Galaxy Z Fold8が2連覇",
+          "source": "ITmedia Mobile",
+          "summary": "2026年発売の主要スマホをハイエンドとコスパの2部門で審査する年間企画の結果が発表されました。Galaxy Z Fold8が2連覇を達成したほか、価格据え置きのarrows Alpha2も快挙を遂げ、審査員の配点と講評が公開されています。",
           "url": "https://www.itmedia.co.jp/mobile/articles/2612/31/news011.html",
           "published_at": "Thu, 31 Dec 2026 10:00:00 +0900",
           "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/31/cover_news011.jpg"
         },
         {
-          "title": "オーディオテクニカのワイヤレスイヤフォンが9％オフで3万8000円に 最大45時間再生＆ノイキャン対応",
-          "source": "ニュース",
-          "summary": "オーディオテクニカのワイヤレスイヤフォン「ATH-TWX9MK3」がAmazonで販売されている。没入型ノイズキャンセリングを備え、最大45時間再生に対応する。技適マーク認証済み商品で、現在は9％オフの3万8000円で提供中だ。",
-          "url": "https://www.itmedia.co.jp/mobile/articles/2612/31/news009.html",
-          "published_at": "Thu, 31 Dec 2026 10:00:00 +0900",
-          "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/31/l_asa_amazon_01.jpg"
-        },
-        {
-          "title": "Appleがついにスマートディスプレイを出すも日本では未発売／Androidのマイナカード開始――2026年10月を振り返る",
-          "source": "ニュース",
-          "summary": "Apple Intelligenceを順次展開を始めることを受けて、Appleが初めてのスマートディスプレイ「Apple Home View」を発売することになりました。しかし、日本ではタイミングの都合で未発売となってしまいました……。",
-          "url": "https://www.itmedia.co.jp/mobile/articles/2612/30/news019.html",
-          "published_at": "Wed, 30 Dec 2026 20:00:00 +0900",
-          "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/30/cover_news019.jpg"
-        },
-        {
-          "title": "2026年のスマホ「ベストバイ」 iPhone Duo、Pixel 11 Pro Fold、Xperia 1 VIIIが変えたモバイル体験",
-          "source": "ニュース",
-          "summary": "2026年のスマートフォン市場は折りたたみ機の成熟とAI実用化、カメラ深化が交差した。筆者がベストバイに選んだのはiPhone Duo、Google Pixel 11 Pro Fold、Xperia 1 VIIIの3機種だ。実機検証と取材体験をもとに、なぜ各機種を利用しているのか",
+          "title": "2026年スマホベストバイ、iPhone DuoやPixel 11 Pro Foldを選出",
+          "source": "ITmedia Mobile",
+          "summary": "折りたたみ機の成熟やAI実用化、カメラ進化が進んだ2026年のスマホ市場を総括した記事です。実機検証と取材経験をもとに、iPhone Duo、Google Pixel 11 Pro Fold、Xperia 1 VIIIの3機種がベストバイに選ばれています。",
           "url": "https://www.itmedia.co.jp/mobile/articles/2612/30/news012.html",
           "published_at": "Wed, 30 Dec 2026 20:00:00 +0900",
           "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/30/cover_news012.jpg"
+        },
+        {
+          "title": "令和に「INFOBAR ZERO」発表で話題に、2026年11月のモバイル振り返り",
+          "source": "ITmedia Mobile",
+          "summary": "KDDIのau Design Project監修によるSIMフリー端末「INFOBAR ZERO」の発表が大きな注目を集めた2026年11月を振り返る記事です。ネット関連機能にあえて非対応とした異色のコンセプトが話題となりました。",
+          "url": "https://www.itmedia.co.jp/mobile/articles/2612/31/news014.html",
+          "published_at": "Thu, 31 Dec 2026 19:00:00 +0900",
+          "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/31/l_si7101-Monthly-01.jpg"
+        },
+        {
+          "title": "Apple初のスマートディスプレイ発表も日本未発売、2026年10月振り返り",
+          "source": "ITmedia Mobile",
+          "summary": "Apple Intelligence展開に伴いAppleが初のスマートディスプレイ「Apple Home View」を発売したものの、日本は未発売となった2026年10月の動きを振り返ります。Androidでのマイナカード開始など国内の重要トピックも整理されています。",
+          "url": "https://www.itmedia.co.jp/mobile/articles/2612/30/news019.html",
+          "published_at": "Wed, 30 Dec 2026 20:00:00 +0900",
+          "image_url": "https://image.itmedia.co.jp/mobile/articles/2612/30/cover_news019.jpg"
         }
       ]
     }
@@ -274,104 +286,103 @@
     {
       "category_id": "learning",
       "category_label": "学び",
-      "title": "年の瀬に",
-      "author": "noteクリエイター",
-      "summary": "年末も押し迫った３０日の夜中、胃の痛みで目が覚めた。 寒さに弱く、冷えるとすぐお腹が痛くなる。 トイレに立った瞬間、寒気がしていることに気が付いた。 あ〜、遂に来たな。 12月中、コロナに罹った子供の看病、その他諸々で、結局大掃除もできないまま１年が終わってしまった。 で、地元に",
-      "url": "https://note.com/kyoko_traveling/n/n1003ec03bc8a",
-      "image_url": "https://assets.st-note.com/production/uploads/images/359011674/rectangle_large_type_2_78cddbaa91904fc589141e8d588830cc.jpeg?width=800"
+      "title": "英単語の記憶が苦手なあなたへ。｜英単語の丸暗記を最小限にする3つの工夫",
+      "author": "いちじょー",
+      "summary": "単語帳で前に見たはずの英単語を忘れてしまう悩みに寄り添い、丸暗記の負担を最小限に抑える3つの工夫を解説しています。2027年の目標に英語学習を掲げる方にとって、無理なく続けられる視点を得られるおすすめの一本です。",
+      "url": "https://note.com/ichijo_hibi_omou/n/nbdb026f51c52",
+      "image_url": "https://assets.st-note.com/production/uploads/images/359483759/rectangle_large_type_2_1d81c596a589e4289f0c0f15e1d4d81b.png?width=800"
     },
     {
       "category_id": "ai_usage",
       "category_label": "AI活用",
-      "title": "AIがコードを書く時代、エンジニアの仕事はどう変わった？ 4つの開発実例とデジタル庁の指針",
+      "title": "11｜AIへ頼む前に、困りごとを一文にすると試作品がぶれにくい",
       "author": "noteクリエイター",
-      "summary": "年末のネットで、AIが設計から運用まで担うようになれば、プログラマーの仕事はなくなるのではないか、という議論が起きています。反論として、既存システムの複雑な業務や、結果に責任を持つ仕事はコードを書くことと別ではないか、という意見もあります。 この問いを、未来の職業人口の予想ではな",
-      "url": "https://note.com/rom_0001/n/nd1674cc86670",
-      "image_url": "https://assets.st-note.com/production/uploads/images/359137655/rectangle_large_type_2_d5f54f1db007ae73f37ffd853347eb3c.png?width=800"
+      "summary": "AIへ何かを依頼するとき、作りたい物の名前ではなく「困っている場面」を一文で書くことで試作品がぶれにくくなると説く実践記事です。仕事でAIを効率よく使いこなすためのシンプルで即効性のあるコツとしておすすめです。",
+      "url": "https://note.com/yubisaki_lab/n/n5c2cd94dc27e",
+      "image_url": "https://assets.st-note.com/production/uploads/images/359509451/rectangle_large_type_2_4ad81248ca209527e30a077a3432facd.png?width=800"
     },
     {
       "category_id": "gadget",
       "category_label": "ガジェット",
-      "title": "【物欲の権化】2026年買ってよかった物ランキング【買いすぎ】",
+      "title": "ホテルの天井がスクリーンになる。三つ折りでポケットに入るフルHDプロジェクター「Aurzen ZIP Pro」で何ができる？",
       "author": "noteクリエイター",
-      "summary": "今回は物欲の権化である私が今年2026年に買いまくった物の中から、これは買ってよかったな〜って思う物を厳選してランキング形式で10個紹介していきます。 記事にしている物、チラッと出ている物、全く今まで言及していなかった物などバラエティ豊かなランキングになったので、こいつ買い物しす",
-      "url": "https://note.com/nmtta3265/n/n9a39b18af2af",
-      "image_url": "https://assets.st-note.com/production/uploads/images/359145811/rectangle_large_type_2_83c48030db5889167f8e4569db07ff46.png?width=800"
+      "summary": "Z字型に三つ折りしてポケットに入る小型フルHDプロジェクター「Aurzen ZIP Pro」（税込108,000円）を紹介しています。スタンド不要で天井や壁に投影できる強みを旅行やゲームなどの利用シーン別に整理しており参考になります。",
+      "url": "https://note.com/hikari_pick/n/nb51bbb074350",
+      "image_url": "https://assets.st-note.com/production/uploads/images/359166013/rectangle_large_type_2_572b4a90651ed7955fb22b03b03e5721.jpeg?width=800"
     },
     {
       "category_id": "popular",
       "category_label": "今人気のある記事",
-      "title": "ヒーローじゃなくても、まあいいか。2026年の振り返りと来年のこと",
+      "title": "経営者が少年野球の監督をやったら「第二の青春」だった話 ~ミッドライフクライシスを乗り越えて~",
       "author": "noteクリエイター",
-      "summary": "こんばんは、山形です。 2026年も残り少しとなりました。 今年1年お世話になった皆様、ありがとうございました。 続きをみる",
-      "url": "https://note.com/yamanin_soranin/n/nfec77ef057b6",
-      "image_url": "https://assets.st-note.com/production/uploads/images/358043993/rectangle_large_type_2_9498e0ec50032aa42b7b6f59669f9d73.png?width=800"
+      "summary": "小学4年生の息子が所属する少年野球チームの監督を約2年間務めた経営者が、濃厚な日々の振り返りと学びをつづったエッセイです。仕事だけでは得られない熱量や気づきが詰まっており、新年に心を前向きにしてくれる人気記事です。",
+      "url": "https://note.com/daichi0715/n/nefd9dfdf4d41",
+      "image_url": "https://assets.st-note.com/production/uploads/images/357455023/rectangle_large_type_2_a6e9868dbe32f370ea9e3e8d634a89c9.jpeg?width=800"
     }
   ],
   "google_trends": [
     {
       "rank": 1,
-      "keyword": "ボートレース",
-      "traffic": "2000+",
-      "description": "日本で注目されているトレンドワード「ボートレース」",
-      "url": "https://www.nikkansports.com/public_race/news/202612310001252.html",
-      "image_url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTfU816pDIYSm56yl8FD6OkwNHzIP89ML3EgWEK01A3dbaXwRXEM-VHOjfSvtM"
+      "keyword": "西鉄天神大牟田線 人身事故",
+      "traffic": "5000+",
+      "description": "西鉄天神大牟田線での踏切・人身事故に関する最新情報や影響が注目されています。",
+      "url": "https://kurumefan.com/ishitetsu-fumikirijiko20261231",
+      "image_url": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRvMVov1ijNzNNTyePVGsmDd6LeJmoE1ohsB1aYi0gByZJQ4ISEEpNCwx0L_Vg"
     },
     {
       "rank": 2,
-      "keyword": "桐谷さん",
-      "traffic": "500+",
-      "description": "日本で注目されているトレンドワード「桐谷さん」",
-      "url": "https://news.yahoo.co.jp/articles/afafb0986410390a7ee0c1ba8df321803c8ae93f",
-      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3oVYcHMxD3NDr14MDNdniIqr5JUIS_1UoJakv2SfMJG9aWcE5pLeMICVIoVQ"
+      "keyword": "ウルブズ 対 ナゲッツ",
+      "traffic": "2000+",
+      "description": "NBAの注目カード、ウルブズ対ナゲッツの試合結果や展開に関心が集まっています。",
+      "url": "https://mainichi.jp/articles/20261231/kyd/00m/050/008000c",
+      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF62Lq8OVNavghdGkE93eIsBhp4y1G57MFqyLRrOgbcYYaoyTK5T3zNRMvFys"
     },
     {
       "rank": 3,
-      "keyword": "nhkホール",
-      "traffic": "200+",
-      "description": "日本で注目されているトレンドワード「nhkホール」",
-      "url": "https://news.yahoo.co.jp/pickup/6608259",
-      "image_url": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRATdys9Uy9-nxNI4eonHESMS0M9Y_qEuGIeii1dU_BtMSVc9CTtu2y8SDmxOE"
+      "keyword": "ゴルフ",
+      "traffic": "2000+",
+      "description": "国内女子ツアー（JLPGA）などゴルフ界の最新トピックが検索を伸ばしています。",
+      "url": "https://www.alba.co.jp/articles/category/tour/jlpga/post/h7mdicc6h_pw/",
+      "image_url": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcT9ifxGkxxnO6Qsn6SKCbDjadfHJXavc8Vc_nFBnnscoSor_-rECyLroZii9wA"
     },
     {
       "rank": 4,
-      "keyword": "中村雅俊",
-      "traffic": "200+",
-      "description": "日本で注目されているトレンドワード「中村雅俊」",
-      "url": "https://www.google.com/search?q=%E4%B8%AD%E6%9D%91%E9%9B%85%E4%BF%8A",
-      "image_url": ""
+      "keyword": "国仲涼子",
+      "traffic": "500+",
+      "description": "俳優・国仲涼子さんに関する最新トピックが注目を集め検索数が急上昇しています。",
+      "url": "https://www.google.com/search?q=%E5%9B%BD%E4%BB%B2%E6%B6%BC%E5%AD%90"
     },
     {
       "rank": 5,
-      "keyword": "唐沢寿明",
-      "traffic": "2000+",
-      "description": "日本で注目されているトレンドワード「唐沢寿明」",
-      "url": "https://dot.asahi.com/articles/-/300065",
-      "image_url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQUufZW0rW84tlc6WED4D_nu5tZZy2xyMHTAzd99ZALCGvdBmWOEdS4b9s1i5o"
+      "keyword": "五條堀美咲さん",
+      "traffic": "500+",
+      "description": "五條堀美咲さんに関する報道がTBS系ニュースで伝えられ関心を集めています。",
+      "url": "https://newsdig.tbs.co.jp/articles/-/3181609?page=3",
+      "image_url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQgSnorp0oIx5eCjXBaHBdn7i_oL263tTNWY9qpyeJ-3Uxq1tc2GF4dUvIXIh4"
     },
     {
       "rank": 6,
-      "keyword": "富永啓生",
-      "traffic": "1000+",
-      "description": "日本で注目されているトレンドワード「富永啓生」",
-      "url": "https://news.yahoo.co.jp/articles/5268f265c86e1917e57fc01c70a0db24906433f5",
-      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpgOC7uReC5NZsFHxxk25bOZr7ofju10XH-zP6eK0KkKF_SWFyJ8SVbxa_zR4"
+      "keyword": "せっかくグルメ",
+      "traffic": "200+",
+      "description": "「バナナマンのせっかくグルメ」の鎌倉市に関する話題が検索されています。",
+      "url": "https://shonanjin.com/news/kamakura-city-bananaman-no-sekkaku-gourmet/",
+      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH61KSy362YLMZSzIyAPbHMd1Xl7Fk3EQfX1NeY33z76kl96f3Sbl5pfvkPjk"
     },
     {
       "rank": 7,
-      "keyword": "富樫勇樹",
-      "traffic": "500+",
-      "description": "日本で注目されているトレンドワード「富樫勇樹」",
-      "url": "https://news.yahoo.co.jp/articles/2475dad4c625d8a174bcfce3794a49d4c959b91d",
-      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEDJ0env74jJtu96bUUdZz_oTpJmpuZpxnUevpJZXRZErTl0b8RgISsqAjzwc"
+      "keyword": "都丸紗也華ジャンボたかお",
+      "traffic": "200+",
+      "description": "都丸紗也華さんとジャンボたかおさんに関する芸能ニュースが話題です。",
+      "url": "https://www.nikkansports.com/entertainment/news/202612310002308.html",
+      "image_url": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQbh4xHtr_483ghfWATnqPhrteoyyS91qtCLLAyesTJatNsXss0VTIKb3HKWpU"
     },
     {
       "rank": 8,
-      "keyword": "西田陸浮",
+      "keyword": "ジュマンジ",
       "traffic": "200+",
-      "description": "日本で注目されているトレンドワード「西田陸浮」",
-      "url": "https://news.yahoo.co.jp/articles/246eeb606c0814389fb0739412fc82c3418353a9",
-      "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM9mNr2leAnuQvFApbt_dCCy63-LzIATPyr14DbEGo2KbYR45rnvUEt5KSkwA"
+      "description": "映画「ジュマンジ」に関する最新トピックが注目を集め検索されています。",
+      "url": "https://www.toy-people.com/jp/?p=118189",
+      "image_url": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSnY20Vvk57Bx4i_ckf5TUeeZBjsw80gQeg0djLkgNsoS_btAx0LV3emfyj0Hg"
     }
   ]
 }
