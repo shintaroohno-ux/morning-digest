@@ -202,7 +202,7 @@ private fun DigestContentList(
                 if (digest.googleTrends.isNotEmpty()) {
                     item { SectionHeader("Google トレンド（日本）") }
                     items(digest.googleTrends.take(5)) { trend ->
-                        TrendCard(trend = trend, onClick = { onOpenUrl(trend.url) })
+                        TrendCard(trend = trend, onClick = { onOpenUrl(resolveTrendUrl(trend)) })
                     }
                 }
 
@@ -256,7 +256,7 @@ private fun DigestContentList(
                     item { EmptyStateText("トレンドデータがありません。") }
                 } else {
                     items(digest.googleTrends) { trend ->
-                        TrendCard(trend = trend, onClick = { onOpenUrl(trend.url) })
+                        TrendCard(trend = trend, onClick = { onOpenUrl(resolveTrendUrl(trend)) })
                     }
                 }
             }
@@ -663,6 +663,15 @@ private fun SettingsDialog(
             }
         }
     )
+}
+
+private fun resolveTrendUrl(trend: TrendItem): String {
+    val raw = trend.url.trim()
+    return if (raw.isBlank() || (raw.contains("trends.google") && raw.contains("/rss"))) {
+        "https://www.google.com/search?q=${Uri.encode(trend.keyword)}"
+    } else {
+        raw
+    }
 }
 
 private fun openInCustomTab(context: Context, url: String) {

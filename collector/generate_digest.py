@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -137,6 +138,11 @@ def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
                     title, source = parts[0].strip(), parts[1].strip()
             author = getattr(entry, "author", "")
             traffic = getattr(entry, "ht_approx_traffic", "")
+            news_item_url = getattr(entry, "ht_news_item_url", "")
+            if news_item_url:
+                link = news_item_url
+            elif "trends.google" in link and "/rss" in link and title:
+                link = f"https://www.google.com/search?q={urllib.parse.quote(title)}"
             if title and link:
                 entries.append(
                     {
@@ -175,6 +181,11 @@ def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
                     source = parts[1].strip()
         traffic_el = item.find("ht:approx_traffic", ns)
         traffic = (traffic_el.text or "").strip() if traffic_el is not None else ""
+        news_url_el = item.find(".//ht:news_item_url", ns)
+        if news_url_el is not None and news_url_el.text:
+            link = news_url_el.text.strip()
+        elif "trends.google" in link and "/rss" in link and title:
+            link = f"https://www.google.com/search?q={urllib.parse.quote(title)}"
         if title and link:
             entries.append(
                 {
@@ -263,13 +274,16 @@ def build_fallback_digest(raw: Dict[str, Any], now_jst: dt.datetime) -> Dict[str
 
     trends = []
     for idx, entry in enumerate(raw["trends"][:8], start=1):
+        trend_url = entry["url"]
+        if not trend_url or ("trends.google" in trend_url and "/rss" in trend_url):
+            trend_url = f"https://www.google.com/search?q={urllib.parse.quote(entry['title'])}"
         trends.append(
             {
                 "rank": idx,
                 "keyword": entry["title"],
                 "traffic": entry["traffic"] or "急上昇",
                 "description": (entry["summary"] or f"日本で注目されているトレンドワード「{entry['title']}」")[:100],
-                "url": entry["url"] or f"https://trends.google.co.jp/trending?geo=JP",
+                "url": trend_url,
             }
         )
 
