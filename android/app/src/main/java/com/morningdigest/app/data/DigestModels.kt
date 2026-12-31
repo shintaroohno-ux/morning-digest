@@ -26,7 +26,8 @@ data class NewsItem(
     val source: String = "",
     val summary: String = "",
     val url: String = "",
-    @SerialName("published_at") val publishedAt: String = ""
+    @SerialName("published_at") val publishedAt: String = "",
+    @SerialName("image_url") val imageUrl: String = ""
 )
 
 @Serializable
@@ -36,7 +37,8 @@ data class NotePick(
     val title: String,
     val author: String = "",
     val summary: String = "",
-    val url: String = ""
+    val url: String = "",
+    @SerialName("image_url") val imageUrl: String = ""
 )
 
 @Serializable
@@ -45,5 +47,6 @@ data class TrendItem(
     val keyword: String,
     val traffic: String = "",
     val description: String = "",
-    val url: String = ""
+    val url: String = "",
+    @SerialName("image_url") val imageUrl: String = ""
 )

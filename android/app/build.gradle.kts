@@ -64,6 +64,7 @@ dependencies {
     implementation(libs.androidx.browser)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
+    implementation(libs.coil.compose)
 
     debugImplementation(libs.androidx.ui.tooling)
 }

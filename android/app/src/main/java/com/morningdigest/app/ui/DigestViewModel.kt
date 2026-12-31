@@ -28,11 +28,14 @@ enum class DigestTab(val id: String, val label: String) {
 
 data class DigestUiState(
     val isLoading: Boolean = true,
+    val isRefreshing: Boolean = false,
+    val showUnreadOnly: Boolean = false,
     val digest: DailyDigest = DailyDigest(),
     val source: DigestSource = DigestSource.SAMPLE,
     val warning: String? = null,
     val selectedTab: DigestTab = DigestTab.ALL,
     val bookmarkedUrls: Set<String> = emptySet(),
+    val readUrls: Set<String> = emptySet(),
     val feedUrl: String = "",
     val notifyHour: Int = DigestRepository.DEFAULT_NOTIFY_HOUR,
     val notifyMinute: Int = DigestRepository.DEFAULT_NOTIFY_MINUTE
@@ -45,6 +48,7 @@ class DigestViewModel(application: Application) : AndroidViewModel(application) 
     private val _uiState = MutableStateFlow(
         DigestUiState(
             bookmarkedUrls = repository.getBookmarkedUrls(),
+            readUrls = repository.getReadUrls(),
             feedUrl = repository.getFeedUrl(),
             notifyHour = repository.getNotifyHour(),
             notifyMinute = repository.getNotifyMinute()
@@ -53,20 +57,28 @@ class DigestViewModel(application: Application) : AndroidViewModel(application) 
     val uiState: StateFlow<DigestUiState> = _uiState.asStateFlow()
 
     init {
-        refresh(forceRemote = false)
+        refresh(forceRemote = false, isUserPull = false)
     }
 
     fun selectTab(tab: DigestTab) {
         _uiState.update { it.copy(selectedTab = tab) }
     }
 
-    fun refresh(forceRemote: Boolean = true) {
+    fun toggleUnreadOnly() {
+        _uiState.update { it.copy(showUnreadOnly = !it.showUnreadOnly) }
+    }
+
+    fun refresh(forceRemote: Boolean = true, isUserPull: Boolean = false) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
+            _uiState.update {
+                if (isUserPull) it.copy(isRefreshing = true)
+                else it.copy(isLoading = it.digest.date.isBlank(), isRefreshing = it.digest.date.isNotBlank())
+            }
             val result = repository.loadDigest(forceRemote = forceRemote)
             _uiState.update {
                 it.copy(
                     isLoading = false,
+                    isRefreshing = false,
                     digest = result.digest,
                     source = result.source,
                     warning = result.warning
@@ -81,6 +93,18 @@ class DigestViewModel(application: Application) : AndroidViewModel(application) 
         _uiState.update { it.copy(bookmarkedUrls = updated) }
     }
 
+    fun markAsRead(url: String) {
+        if (url.isBlank()) return
+        val updated = repository.markAsRead(url)
+        _uiState.update { it.copy(readUrls = updated) }
+    }
+
+    fun toggleRead(url: String) {
+        if (url.isBlank()) return
+        val updated = repository.toggleRead(url)
+        _uiState.update { it.copy(readUrls = updated) }
+    }
+
     fun saveSettings(feedUrl: String, hour: Int, minute: Int) {
         repository.setFeedUrl(feedUrl)
         repository.setNotifyTime(hour, minute)
@@ -92,7 +116,7 @@ class DigestViewModel(application: Application) : AndroidViewModel(application) 
                 notifyMinute = repository.getNotifyMinute()
             )
         }
-        refresh(forceRemote = true)
+        refresh(forceRemote = true, isUserPull = true)
     }
 
     fun sendTestNotification() {

@@ -60,6 +60,29 @@ class DigestRepository(private val context: Context) {
         return current
     }
 
+    fun getReadUrls(): Set<String> {
+        return prefs.getStringSet(KEY_READ_URLS, emptySet())?.toSet() ?: emptySet()
+    }
+
+    fun markAsRead(url: String): Set<String> {
+        if (url.isBlank()) return getReadUrls()
+        val current = getReadUrls().toMutableSet()
+        if (current.add(url)) {
+            prefs.edit().putStringSet(KEY_READ_URLS, current).apply()
+        }
+        return current
+    }
+
+    fun toggleRead(url: String): Set<String> {
+        if (url.isBlank()) return getReadUrls()
+        val current = getReadUrls().toMutableSet()
+        if (!current.add(url)) {
+            current.remove(url)
+        }
+        prefs.edit().putStringSet(KEY_READ_URLS, current).apply()
+        return current
+    }
+
     suspend fun loadDigest(forceRemote: Boolean = false): DigestLoadResult = withContext(Dispatchers.IO) {
         val feedUrl = getFeedUrl()
 
@@ -133,6 +156,7 @@ class DigestRepository(private val context: Context) {
         private const val KEY_NOTIFY_HOUR = "notify_hour"
         private const val KEY_NOTIFY_MINUTE = "notify_minute"
         private const val KEY_BOOKMARKS = "bookmarks"
+        private const val KEY_READ_URLS = "read_urls"
         private const val CACHE_FILE_NAME = "cached_digest.json"
         private const val SAMPLE_ASSET_NAME = "sample_digest.json"
         const val DEFAULT_NOTIFY_HOUR = 6

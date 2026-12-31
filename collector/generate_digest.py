@@ -16,6 +16,7 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -30,36 +31,41 @@ NEWS_FEEDS: Dict[str, Dict[str, Any]] = {
     "domestic": {
         "label": "国内",
         "urls": [
-            "https://news.google.com/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP:ja",
+            "https://news.yahoo.co.jp/rss/topics/domestic.xml",
             "https://www3.nhk.or.jp/rss/news/cat0.xml",
+            "https://news.google.com/rss/headlines/section/topic/NATION?hl=ja&gl=JP&ceid=JP:ja",
         ],
     },
     "international": {
         "label": "国際",
         "urls": [
-            "https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja",
+            "https://news.yahoo.co.jp/rss/topics/world.xml",
             "https://www3.nhk.or.jp/rss/news/cat6.xml",
+            "https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja",
         ],
     },
     "sports": {
         "label": "スポーツ",
         "urls": [
-            "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ja&gl=JP&ceid=JP:ja",
+            "https://news.yahoo.co.jp/rss/topics/sports.xml",
             "https://www3.nhk.or.jp/rss/news/cat7.xml",
+            "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=ja&gl=JP&ceid=JP:ja",
         ],
     },
     "economy": {
         "label": "経済",
         "urls": [
-            "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja",
+            "https://news.yahoo.co.jp/rss/topics/business.xml",
             "https://www3.nhk.or.jp/rss/news/cat5.xml",
+            "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja",
         ],
     },
     "ai": {
         "label": "AI",
         "urls": [
+            "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
+            "https://news.yahoo.co.jp/rss/topics/it.xml",
             "https://news.google.com/rss/search?q=%E7%94%9F%E6%88%90AI+OR+AI+OR+%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD&hl=ja&gl=JP&ceid=JP:ja",
-            "https://news.google.com/rss/search?q=OpenAI+OR+Gemini+OR+Claude+OR+LLM&hl=ja&gl=JP&ceid=JP:ja",
         ],
     },
 }
@@ -113,6 +119,40 @@ def fetch_url(url: str, timeout: int = 15) -> bytes:
         return resp.read()
 
 
+def extract_og_image(url: str, timeout: int = 5) -> str:
+    """記事ページ先頭から og:image / twitter:image を軽量に抽出します。"""
+    if not url or "news.google.com/rss/articles/" in url:
+        return ""
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; MorningDigestBot/1.0)",
+                "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            content_type = resp.headers.get("Content-Type", "")
+            if "html" not in content_type.lower():
+                return ""
+            chunk = resp.read(65536).decode("utf-8", errors="ignore")
+        patterns = [
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
+        ]
+        for pat in patterns:
+            m = re.search(pat, chunk, re.IGNORECASE)
+            if m:
+                img = html.unescape(m.group(1)).strip()
+                if img.startswith("http"):
+                    return img
+    except Exception:
+        return ""
+    return ""
+
+
 def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
     """RSS/Atom フィードを取得してエントリー一覧を返します。"""
     try:
@@ -138,6 +178,18 @@ def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
                     title, source = parts[0].strip(), parts[1].strip()
             author = getattr(entry, "author", "")
             traffic = getattr(entry, "ht_approx_traffic", "")
+            image_url = ""
+            if hasattr(entry, "media_thumbnail") and entry.media_thumbnail:
+                image_url = entry.media_thumbnail[0].get("url", "")
+            elif hasattr(entry, "media_content") and entry.media_content:
+                image_url = entry.media_content[0].get("url", "")
+            elif hasattr(entry, "enclosures") and entry.enclosures:
+                for enc in entry.enclosures:
+                    if str(enc.get("type", "")).startswith("image"):
+                        image_url = enc.get("href", "") or enc.get("url", "")
+                        break
+            if not image_url:
+                image_url = getattr(entry, "ht_picture", "") or ""
             news_item_url = getattr(entry, "ht_news_item_url", "")
             if news_item_url:
                 link = news_item_url
@@ -152,6 +204,7 @@ def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
                         "published": published,
                         "source": source or author,
                         "traffic": traffic,
+                        "image_url": image_url,
                     }
                 )
         return entries
@@ -164,7 +217,10 @@ def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
         print(f"[WARN] XML parse error for {url}: {exc}", file=sys.stderr)
         return []
 
-    ns = {"ht": "https://trends.google.com/trending/rss"}
+    ns = {
+        "ht": "https://trends.google.com/trending/rss",
+        "media": "http://search.yahoo.com/mrss/",
+    }
     items = root.findall(".//item")
     for item in items[:max_items]:
         title = strip_html(item.findtext("title") or "")
@@ -181,6 +237,18 @@ def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
                     source = parts[1].strip()
         traffic_el = item.find("ht:approx_traffic", ns)
         traffic = (traffic_el.text or "").strip() if traffic_el is not None else ""
+        image_url = ""
+        thumb_el = item.find("media:thumbnail", ns)
+        if thumb_el is not None:
+            image_url = (thumb_el.attrib.get("url") or thumb_el.text or "").strip()
+        if not image_url:
+            pic_el = item.find("ht:picture", ns)
+            if pic_el is not None and pic_el.text:
+                image_url = pic_el.text.strip()
+        if not image_url:
+            enc_el = item.find("enclosure")
+            if enc_el is not None and str(enc_el.attrib.get("type", "")).startswith("image"):
+                image_url = (enc_el.attrib.get("url") or "").strip()
         news_url_el = item.find(".//ht:news_item_url", ns)
         if news_url_el is not None and news_url_el.text:
             link = news_url_el.text.strip()
@@ -195,6 +263,7 @@ def parse_rss_entries(url: str, max_items: int = 12) -> List[Dict[str, str]]:
                     "published": pub_date,
                     "source": source,
                     "traffic": traffic,
+                    "image_url": image_url,
                 }
             )
     return entries
@@ -246,6 +315,7 @@ def build_fallback_digest(raw: Dict[str, Any], now_jst: dt.datetime) -> Dict[str
                     "summary": summary[:140],
                     "url": entry["url"],
                     "published_at": entry["published"],
+                    "image_url": entry.get("image_url", ""),
                 }
             )
         news_sections.append(
@@ -269,6 +339,7 @@ def build_fallback_digest(raw: Dict[str, Any], now_jst: dt.datetime) -> Dict[str
                     "author": top["source"] or "noteクリエイター",
                     "summary": (top["summary"] or f"note「{cfg['label']}」カテゴリの注目記事です。")[:140],
                     "url": top["url"],
+                    "image_url": top.get("image_url", ""),
                 }
             )
 
@@ -284,6 +355,7 @@ def build_fallback_digest(raw: Dict[str, Any], now_jst: dt.datetime) -> Dict[str
                 "traffic": entry["traffic"] or "急上昇",
                 "description": (entry["summary"] or f"日本で注目されているトレンドワード「{entry['title']}」")[:100],
                 "url": trend_url,
+                "image_url": entry.get("image_url", ""),
             }
         )
 
@@ -392,6 +464,49 @@ def curate_with_gemini(raw: Dict[str, Any], now_jst: dt.datetime) -> Optional[Di
         return None
 
 
+def enrich_missing_images(digest: Dict[str, Any], raw: Dict[str, Any]) -> Dict[str, Any]:
+    """RSSに既にある画像URLをマッピングし、不足分はOGP画像を並列取得して補完します。"""
+    url_to_img: Dict[str, str] = {}
+    for entries in raw.get("news", {}).values():
+        for e in entries:
+            if e.get("url") and e.get("image_url"):
+                url_to_img[e["url"]] = e["image_url"]
+    for entries in raw.get("notes", {}).values():
+        for e in entries:
+            if e.get("url") and e.get("image_url"):
+                url_to_img[e["url"]] = e["image_url"]
+    for e in raw.get("trends", []):
+        if e.get("url") and e.get("image_url"):
+            url_to_img[e["url"]] = e["image_url"]
+
+    targets: List[Dict[str, Any]] = []
+    for cat in digest.get("news_categories", []):
+        for item in cat.get("items", []):
+            if not item.get("image_url") and item.get("url") in url_to_img:
+                item["image_url"] = url_to_img[item["url"]]
+            if not item.get("image_url"):
+                targets.append(item)
+    for pick in digest.get("note_picks", []):
+        if not pick.get("image_url") and pick.get("url") in url_to_img:
+            pick["image_url"] = url_to_img[pick["url"]]
+        if not pick.get("image_url"):
+            targets.append(pick)
+    for trend in digest.get("google_trends", []):
+        if not trend.get("image_url") and trend.get("url") in url_to_img:
+            trend["image_url"] = url_to_img[trend["url"]]
+        if not trend.get("image_url"):
+            targets.append(trend)
+
+    if targets:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            fetched = list(pool.map(lambda it: extract_og_image(it.get("url", "")), targets))
+        for item, img in zip(targets, fetched):
+            if img:
+                item["image_url"] = img
+
+    return digest
+
+
 def main() -> int:
     now_jst = dt.datetime.now(JST)
     repo_root = Path(__file__).resolve().parent.parent
@@ -404,6 +519,8 @@ def main() -> int:
     digest = curate_with_gemini(raw, now_jst)
     if digest is None:
         digest = build_fallback_digest(raw, now_jst)
+
+    digest = enrich_missing_images(digest, raw)
 
     out_path.write_text(json.dumps(digest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"[INFO] Wrote digest to {out_path}")
