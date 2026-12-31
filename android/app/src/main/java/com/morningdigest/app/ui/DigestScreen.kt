@@ -1,6 +1,7 @@
 package com.morningdigest.app.ui
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.background
@@ -260,6 +261,7 @@ fun DigestScreen(viewModel: DigestViewModel) {
                             viewModel.markAsRead(url)
                             openInCustomTab(context, url)
                         },
+                        onOpenXSearch = { query -> openXSearch(context, query) },
                         onToggleBookmark = { url -> viewModel.toggleBookmark(url) },
                         onToggleRead = { url -> viewModel.toggleRead(url) }
                     )
@@ -288,6 +290,7 @@ private fun DigestContentList(
     uiState: DigestUiState,
     darkTheme: Boolean,
     onOpenUrl: (String) -> Unit,
+    onOpenXSearch: (String) -> Unit,
     onToggleBookmark: (String) -> Unit,
     onToggleRead: (String) -> Unit
 ) {
@@ -339,6 +342,7 @@ private fun DigestContentList(
                             style = CategoryPalette.forTrend(darkTheme),
                             isRead = uiState.readUrls.contains(trendUrl),
                             onToggleRead = { onToggleRead(trendUrl) },
+                            onOpenX = { onOpenXSearch(trend.keyword) },
                             onClick = { onOpenUrl(trendUrl) }
                         )
                     }
@@ -388,6 +392,7 @@ private fun DigestContentList(
                                 isRead = uiState.readUrls.contains(article.url),
                                 onToggleBookmark = { onToggleBookmark(article.url) },
                                 onToggleRead = { onToggleRead(article.url) },
+                                onOpenX = { onOpenXSearch(buildXSearchQuery(article.title)) },
                                 onClick = { onOpenUrl(article.url) }
                             )
                         }
@@ -456,6 +461,7 @@ private fun DigestContentList(
                             style = trendStyle,
                             isRead = uiState.readUrls.contains(trendUrl),
                             onToggleRead = { onToggleRead(trendUrl) },
+                            onOpenX = { onOpenXSearch(trend.keyword) },
                             onClick = { onOpenUrl(trendUrl) }
                         )
                     }
@@ -503,6 +509,7 @@ private fun DigestContentList(
                             isRead = uiState.readUrls.contains(article.url),
                             onToggleBookmark = { onToggleBookmark(article.url) },
                             onToggleRead = { onToggleRead(article.url) },
+                            onOpenX = { onOpenXSearch(buildXSearchQuery(article.title)) },
                             onClick = { onOpenUrl(article.url) }
                         )
                     }
@@ -536,6 +543,7 @@ private fun DigestContentList(
                             isRead = uiState.readUrls.contains(article.url),
                             onToggleBookmark = { onToggleBookmark(article.url) },
                             onToggleRead = { onToggleRead(article.url) },
+                            onOpenX = { onOpenXSearch(buildXSearchQuery(article.title)) },
                             onClick = { onOpenUrl(article.url) }
                         )
                     }
@@ -625,6 +633,7 @@ private fun NewsArticleCard(
     isRead: Boolean,
     onToggleBookmark: () -> Unit,
     onToggleRead: () -> Unit,
+    onOpenX: () -> Unit,
     onClick: () -> Unit
 ) {
     val containerColor = if (isRead) {
@@ -752,6 +761,13 @@ private fun NewsArticleCard(
                                 .background(MaterialTheme.colorScheme.surfaceVariant)
                         )
                     }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    XReactionsChip(onClick = onOpenX)
                 }
             }
         }
@@ -905,6 +921,7 @@ private fun TrendCard(
     style: CategoryColorStyle,
     isRead: Boolean,
     onToggleRead: () -> Unit,
+    onOpenX: () -> Unit,
     onClick: () -> Unit
 ) {
     val containerColor = if (isRead) {
@@ -991,6 +1008,8 @@ private fun TrendCard(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    XReactionsChip(onClick = onOpenX)
                 }
                 if (trend.imageUrl.isNotBlank()) {
                     Spacer(modifier = Modifier.width(8.dp))
@@ -1017,6 +1036,25 @@ private fun TrendCard(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun XReactionsChip(onClick: () -> Unit) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(999.dp),
+        modifier = Modifier
+            .clip(RoundedCornerShape(999.dp))
+            .clickable(onClick = onClick)
+    ) {
+        Text(
+            text = "𝕏 の反応を見る",
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+        )
     }
 }
 
@@ -1111,6 +1149,34 @@ private fun resolveTrendUrl(trend: TrendItem): String {
         "https://www.google.com/search?q=${Uri.encode(trend.keyword)}"
     } else {
         raw
+    }
+}
+
+private fun buildXSearchQuery(title: String): String {
+    val cleaned = title
+        .replace(Regex("【[^】]*】"), " ")
+        .replace(Regex("\\[[^\\]]*]"), " ")
+        .replace(Regex("[「」『』()（）]"), " ")
+        .replace(Regex("\\s+"), " ")
+        .trim()
+    val primary = cleaned
+        .split(Regex("[、。・|｜/／\\-－—]"))
+        .firstOrNull { it.trim().length >= 4 }
+        ?.trim()
+        ?: cleaned
+    return primary.take(24).trim().ifBlank { title.take(20) }
+}
+
+private fun openXSearch(context: Context, query: String) {
+    if (query.isBlank()) return
+    val url = "https://x.com/search?q=${Uri.encode(query)}&f=top"
+    runCatching {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        context.startActivity(intent)
+    }.onFailure {
+        openInCustomTab(context, url)
     }
 }
 
